@@ -989,7 +989,9 @@
         const NECRO_POS_MOON_Y  = %00000001
         const NECRO_POS_MOON_X  = %00000010
         const NECRO_POS_MOON_XY = %00000011
+        const NECRO_MASK_MOON   = %00000011
         const NECRO_ANIM_DONE   = %00000100
+        const NECRO_STATE_RES   = %00001000
 
         ; NECRO SPARK
         const NECROSPARK_SPEED_HI = 2

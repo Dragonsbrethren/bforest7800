@@ -1397,20 +1397,40 @@ end
 ;==============================================================================
 necromancer_ai
         asm
-          jsr .necro_float_up
-          lda object_state,x
-          cmp #NECRO_POS_MOON_XY
-          bne necromancer_return
-          lda object_flags,x
-          and #%10000000
-          beq necrospark_attack
+          ; randomly decide which attack to use
+          jsr randomize
+          cmp #32
+          bcc necro_res_zombies
+          cmp #64
+          bcc necro_call_bat_swarm
+          cmp #128
+          bcc necro_cast_lightning
+          cmp #160
+          bcc necro_hover_right
+necro_hover_left
+necro_hover_right
+necro_res_zombies
+        jsr .necro_float_up
+        lda object_state,x
+        ora #NECRO_STATE_RES
+        sta object_state,x
+        and #NECRO_MASK_MOON
+        cmp #NECRO_POS_MOON_XY
+        bne necromancer_return
+        lda object_flags,x
+        and #%10000000
+        beq necrospark_attack
+        rts
+necro_call_bat_swarm
+          jsr .pbat_spawner_ai
+          ldx index
+          rts
+necro_cast_lightning
           lda object_flags,x
           and #%01000000
           bne necrobolt_done
           jsr .cast_necrobolt
 necrobolt_done
-          jsr .pbat_spawner_ai
-          ldx index
           ; TODO: Logic to clear flags and reinitiate attacks
 necromancer_return
           rts
