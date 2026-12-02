@@ -13,7 +13,11 @@
         incmapfile tiled/palace_room_6.tmx
         incmapfile tiled/palace_room_7.tmx
         incmapfile tiled/palace_room_8.tmx
-        
+        incmapfile tiled/palace_room_9.tmx
+        incmapfile tiled/palace_room_10.tmx
+        incmapfile tiled/palace_room_11.tmx
+        incmapfile tiled/palace_room_12.tmx
+        incmapfile tiled/palace_room_13.tmx
 
         data palace_map_b15_lo
         <.plot_palace_room_0
@@ -25,6 +29,11 @@
         <.plot_palace_room_6
         <.plot_palace_room_7
         <.plot_palace_room_8
+        <.plot_palace_room_9
+        <.plot_palace_room_10
+        <.plot_palace_room_11
+        <.plot_palace_room_12
+        <.plot_palace_room_13
 end
 
         data palace_map_b15_hi
@@ -37,6 +46,11 @@ end
         >.plot_palace_room_6
         >.plot_palace_room_7
         >.plot_palace_room_8
+        >.plot_palace_room_9
+        >.plot_palace_room_10
+        >.plot_palace_room_11
+        >.plot_palace_room_12
+        >.plot_palace_room_13
 end
 
 palace_room_bank_15
@@ -114,4 +128,39 @@ plot_palace_room_8
         memcpy map12 palace_room_8 240
         plotmapfile tiled/palace_room_8.tmx map12 0 1 20 12
         alt_palette = 1
+        return otherbank
+
+plot_palace_room_9
+        menu_map_room[menu_map_index] = ROOML_N
+        menu_map_room[menu_map_index_2] = ROOMR_N
+        memcpy map12 palace_room_9 240
+        plotmapfile tiled/palace_room_9.tmx map12 0 1 20 12
+        return otherbank
+
+plot_palace_room_10
+        menu_map_room[menu_map_index] = ROOML_N
+        menu_map_room[menu_map_index_2] = ROOMR_N
+        memcpy map12 palace_room_10 240
+        plotmapfile tiled/palace_room_10.tmx map12 0 1 20 12
+        return otherbank
+
+plot_palace_room_11
+        menu_map_room[menu_map_index] = ROOML_N
+        menu_map_room[menu_map_index_2] = ROOMR_N
+        memcpy map12 palace_room_11 240
+        plotmapfile tiled/palace_room_11.tmx map12 0 1 20 12
+        return otherbank
+
+plot_palace_room_12
+        menu_map_room[menu_map_index] = ROOML_N
+        menu_map_room[menu_map_index_2] = ROOMR_N
+        memcpy map12 palace_room_12 240
+        plotmapfile tiled/palace_room_12.tmx map12 0 1 20 12
+        return otherbank
+
+plot_palace_room_13
+        menu_map_room[menu_map_index] = ROOML_N
+        menu_map_room[menu_map_index_2] = ROOMR_N
+        memcpy map12 palace_room_13 240
+        plotmapfile tiled/palace_room_13.tmx map12 0 1 20 12
         return otherbank

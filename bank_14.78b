@@ -50,6 +50,13 @@
         palace_room_4_obj_lo
         palace_room_5_obj_lo
         palace_room_6_obj_lo
+        palace_room_7_obj_lo
+        palace_room_8_obj_lo
+        palace_room_9_obj_lo
+        palace_room_10_obj_lo
+        palace_room_11_obj_lo
+        palace_room_12_obj_lo
+        palace_room_13_obj_lo
 end
 
         data palace_obj_hi
@@ -60,6 +67,13 @@ end
         palace_room_4_obj_hi
         palace_room_5_obj_hi
         palace_room_6_obj_hi
+        palace_room_7_obj_hi
+        palace_room_8_obj_hi
+        palace_room_9_obj_hi
+        palace_room_10_obj_hi
+        palace_room_11_obj_hi
+        palace_room_12_obj_hi
+        palace_room_13_obj_hi
 end
 
 load_palace
@@ -68,7 +82,7 @@ load_palace
         play_music = 1
 
 palace_start
-        room_index = 29
+        room_index = 28
         menu_map_Xpos = 78
         menu_map_Ypos = 160
         player_Xpos = 9*8
@@ -221,9 +235,9 @@ end
         00, 00, 00, 00, 00, 00, 00
         00, 00, 00, 00, 00, 00, 00
         00, 00, 00, 00, 00, 00, 00
-        00, 00, 00, 00, 00, 00, 00
-        00, 06, 04, 03, 00, 00, 00
-        00, 04, 02, 01, 00, 00, 00
+         9, 10, 11, 00, 00, 00, 00
+        05, 06, 12, 13, 00, 00, 00
+        03, 02, 04, 01, 00, 00, 00
         00, 00, 00, 00, 00, 00, 00
 end
 
@@ -261,6 +275,34 @@ end
         data palace_room_6_obj
         TYPE_NECROMANCER, 9*8, $60
         TYPE_NECRO_BOSS, $C0, $C0
+        $00
+end
+
+        data palace_room_7_obj
+        $00
+end
+
+        data palace_room_8_obj
+        $00
+end
+
+        data palace_room_9_obj
+        $00
+end
+
+        data palace_room_10_obj
+        $00
+end
+
+        data palace_room_11_obj
+        $00
+end
+
+        data palace_room_12_obj
+        $00
+end
+
+        data palace_room_13_obj
         $00
 end
 
