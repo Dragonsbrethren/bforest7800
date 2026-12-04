@@ -116,12 +116,13 @@
         const PAL_P_DKTILE = $E3
         const PAL_P_LTTILE = $E5
         const PAL_P_BRTILE = $E4        ; window light on tiles
-        const PAL_P_LTMOON = $0F
-        const PAL_P_DKMOON = $0B
-
-        const PAL_P_DKBRIDG = $04 ; rocks and wolves
+        const PAL_P_DKSTAT = $A4
+        const PAL_P_LTSTAT = $A9
+        
+        const PAL_P_LTMOON  = $0F
+        const PAL_P_DKMOON  = $0B
+        const PAL_P_DKBRIDG = $04
         const PAL_P_LTBRIDG = $07
-
         const PAL_P_DKBTILE = $E3
         const PAL_P_LTBTILE = $E5
 

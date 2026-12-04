@@ -163,4 +163,6 @@ plot_palace_room_13
         menu_map_room[menu_map_index_2] = ROOMR_N
         memcpy map12 palace_room_13 240
         plotmapfile tiled/palace_room_13.tmx map12 0 1 20 12
+        if !pw_success then in_save_room = 1
+        pw_success = 0
         return otherbank

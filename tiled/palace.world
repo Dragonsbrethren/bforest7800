@@ -39,8 +39,8 @@
             "fileName": "palace_room_5.tmx",
             "height": 192,
             "width": 160,
-            "x": 176,
-            "y": 288
+            "x": -480,
+            "y": -384
         },
         {
             "fileName": "palace_room_6.tmx",
@@ -61,7 +61,42 @@
             "height": 192,
             "width": 160,
             "x": 160,
-            "y": 0
+            "y": -384
+        },
+        {
+            "fileName": "palace_room_9.tmx",
+            "height": 192,
+            "width": 160,
+            "x": -480,
+            "y": -576
+        },
+        {
+            "fileName": "palace_room_10.tmx",
+            "height": 192,
+            "width": 160,
+            "x": -320,
+            "y": -576
+        },
+        {
+            "fileName": "palace_room_11.tmx",
+            "height": 192,
+            "width": 160,
+            "x": -160,
+            "y": -576
+        },
+        {
+            "fileName": "palace_room_12.tmx",
+            "height": 192,
+            "width": 160,
+            "x": -160,
+            "y": -384
+        },
+        {
+            "fileName": "palace_room_13.tmx",
+            "height": 192,
+            "width": 160,
+            "x": 0,
+            "y": -384
         }
     ],
     "onlyShowAdjacentMaps": false,
