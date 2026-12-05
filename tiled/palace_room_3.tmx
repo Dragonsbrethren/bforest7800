@@ -74,8 +74,8 @@
    <tile gid="9"/>
    <tile gid="4"/>
    <tile gid="23"/>
-   <tile gid="14"/>
-   <tile gid="23"/>
+   <tile gid="19"/>
+   <tile gid="19"/>
    <tile gid="19"/>
    <tile gid="19"/>
    <tile gid="19"/>
@@ -94,7 +94,7 @@
    <tile gid="9"/>
    <tile gid="4"/>
    <tile gid="23"/>
-   <tile gid="21"/>
+   <tile gid="19"/>
    <tile gid="19"/>
    <tile gid="6"/>
    <tile gid="7"/>

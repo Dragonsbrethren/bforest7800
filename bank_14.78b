@@ -58,6 +58,14 @@
         palace_room_11_obj_lo
         palace_room_12_obj_lo
         palace_room_13_obj_lo
+        palace_room_14_obj_lo
+        palace_room_15_obj_lo
+        palace_room_16_obj_lo
+        palace_room_17_obj_lo
+        palace_room_18_obj_lo
+        palace_room_19_obj_lo
+        palace_room_20_obj_lo
+        palace_room_21_obj_lo
 end
 
         data palace_obj_hi
@@ -75,6 +83,14 @@ end
         palace_room_11_obj_hi
         palace_room_12_obj_hi
         palace_room_13_obj_hi
+        palace_room_14_obj_hi
+        palace_room_15_obj_hi
+        palace_room_16_obj_hi
+        palace_room_17_obj_hi
+        palace_room_18_obj_hi
+        palace_room_19_obj_hi
+        palace_room_20_obj_hi
+        palace_room_21_obj_hi
 end
 
 load_palace
@@ -231,16 +247,19 @@ torch_tile_unblock_palace
         %00000011, %00000011, %00000010, %00000010, %00000010, %00000010, %00000000
                                                                                      %00000000
         %00000000, %00000000, %00000000, %00000000, %00000000, %00000000, %00000000, %00000001
-        %00000000, %00000000, %00000001, %00000001, %00000000
+        %00000000, %00000000, %00000001, %00000001, %00000000, %00000001, %00000000, %00000000
+        %00000000,
+                   %00000000, %00000000,
+                                         %00000000, %00000000, %00000000,
 end
 
         data palace_rooms
         00, 00, 00, 00, 00, 00, 00
         00, 00, 00, 00, 00, 00, 00
         00, 00, 00, 00, 00, 00, 00
-         9, 10, 11, 00, 00, 00, 00
-        05, 06, 12, 13, 00, 00, 00
-        03, 02, 04, 01, 00, 00, 00
+         9, 10, 11, 00, 15, 16, 17
+        05, 06, 12, 13, 14, 00, 18
+        03, 02, 04, 01, 21, 20, 19
         00, 00, 00, 00, 00, 00, 00
 end
 
@@ -252,7 +271,7 @@ end
 end
 
         data palace_room_1_obj
-        TYPE_SPARK, 50, $46, TYPE_SPARK, 90, $46
+        TYPE_SPARK, 50, $46, TYPE_SPARK, 90, $36
         TYPE_ZOMBIE, 4*8, $30, TYPE_ZOMBIE, 14*8, $40
         TYPE_DOOR, 9*8, $10
         $00
@@ -311,6 +330,38 @@ end
 end
 
         data palace_room_13_obj
+        $00
+end
+
+        data palace_room_14_obj
+        $00
+end
+
+        data palace_room_15_obj
+        $00
+end
+
+        data palace_room_16_obj
+        $00
+end
+
+        data palace_room_17_obj
+        $00
+end
+
+        data palace_room_18_obj
+        $00
+end
+
+        data palace_room_19_obj
+        $00
+end
+
+        data palace_room_20_obj
+        $00
+end
+
+        data palace_room_21_obj
         $00
 end
 

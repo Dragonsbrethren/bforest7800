@@ -60,8 +60,8 @@
    <tile gid="19"/>
    <tile gid="19"/>
    <tile gid="19"/>
-   <tile gid="19"/>
-   <tile gid="19"/>
+   <tile gid="14"/>
+   <tile gid="23"/>
    <tile gid="19"/>
    <tile gid="19"/>
    <tile gid="19"/>
@@ -80,8 +80,8 @@
    <tile gid="19"/>
    <tile gid="19"/>
    <tile gid="19"/>
-   <tile gid="14"/>
-   <tile gid="23"/>
+   <tile gid="21"/>
+   <tile gid="19"/>
    <tile gid="19"/>
    <tile gid="19"/>
    <tile gid="19"/>
@@ -100,7 +100,7 @@
    <tile gid="19"/>
    <tile gid="19"/>
    <tile gid="19"/>
-   <tile gid="21"/>
+   <tile gid="19"/>
    <tile gid="19"/>
    <tile gid="19"/>
    <tile gid="19"/>
@@ -120,9 +120,9 @@
    <tile gid="19"/>
    <tile gid="19"/>
    <tile gid="19"/>
-   <tile gid="19"/>
-   <tile gid="19"/>
-   <tile gid="19"/>
+   <tile gid="6"/>
+   <tile gid="8"/>
+   <tile gid="23"/>
    <tile gid="19"/>
    <tile gid="19"/>
    <tile gid="1"/>
@@ -140,8 +140,8 @@
    <tile gid="19"/>
    <tile gid="19"/>
    <tile gid="19"/>
-   <tile gid="6"/>
-   <tile gid="8"/>
+   <tile gid="5"/>
+   <tile gid="4"/>
    <tile gid="23"/>
    <tile gid="19"/>
    <tile gid="19"/>
