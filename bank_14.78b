@@ -318,6 +318,7 @@ end
 end
 
         data palace_room_10_obj
+        TYPE_PDRAGON, 240, $70
         $00
 end
 
@@ -342,6 +343,7 @@ end
 end
 
         data palace_room_16_obj
+        TYPE_PDRAGON, 240, $70
         $00
 end
 
@@ -358,6 +360,7 @@ end
 end
 
         data palace_room_20_obj
+        TYPE_PDRAGON, 240, $70
         $00
 end
 

@@ -113,6 +113,7 @@ plot_palace_room_3
         menu_map_room[menu_map_index_2] = ROOMR_N
         memcpy map12 palace_room_3 240
         plotmapfile tiled/palace_room_3.tmx map12 0 1 20 12
+        locked_zone = 9
         return otherbank
 
 plot_palace_room_4
@@ -198,6 +199,7 @@ plot_palace_room_15
         menu_map_room[menu_map_index_2] = ROOMR_N
         memcpy map12 palace_room_15 240
         plotmapfile tiled/palace_room_15.tmx map12 0 1 20 12
+        locked_zone = 4
         return otherbank
 
 plot_palace_room_17
@@ -212,4 +214,5 @@ plot_palace_room_19
         menu_map_room[menu_map_index_2] = ROOMR_N
         memcpy map12 palace_room_19 240
         plotmapfile tiled/palace_room_19.tmx map12 0 1 20 12
+        locked_zone = 5
         return otherbank
