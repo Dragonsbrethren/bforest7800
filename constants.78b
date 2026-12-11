@@ -514,6 +514,13 @@
         const F_PALACE_SAVE1_Y = $50
         const F_PALACE_SAVE1_D = DIR_PRAY
 
+        const M_PALACE_SAVE2_X = 70
+        const M_PALACE_SAVE2_Y = 64
+        const F_PALACE_SAVE2_I = 8
+        const F_PALACE_SAVE2_X = 9*8
+        const F_PALACE_SAVE2_Y = $50
+        const F_PALACE_SAVE2_D = DIR_PRAY
+
         const M_PALACE_TOWER_L_X = 70
         const M_PALACE_TOWER_L_Y = 64
         const F_PALACE_TOWER_L_I = 21

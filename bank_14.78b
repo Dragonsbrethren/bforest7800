@@ -109,7 +109,8 @@ load_palace
         if !first_load then goto palace_set_room
         first_load = 0
         play_music = 1
-        if save_room_index then palace_save_1
+        if save_room_index = 1 then palace_save_1
+        if save_room_index = 2 then palace_save_2
         if exit_room_index = F_PALACE_TOWER_L_I then palace_load_l_tower
         if exit_room_index = F_PALACE_TOWER_L_EXIT_I then palace_load_l_tower_exit
         if exit_room_index = F_PALACE_TOWER_R_I then palace_load_r_tower
@@ -133,6 +134,15 @@ palace_save_1
         player_Xpos   = F_PALACE_SAVE1_X
         player_Ypos   = F_PALACE_SAVE1_Y
         player_facing = F_PALACE_SAVE1_D
+        goto palace_set_room
+
+palace_save_2
+        room_index    = F_PALACE_SAVE2_I 
+        menu_map_Xpos = M_PALACE_SAVE2_X
+        menu_map_Ypos = M_PALACE_SAVE2_Y
+        player_Xpos   = F_PALACE_SAVE2_X
+        player_Ypos   = F_PALACE_SAVE2_Y
+        player_facing = F_PALACE_SAVE2_D
         goto palace_set_room
 
 palace_load_l_tower
@@ -327,7 +337,7 @@ end
 
         data palace_rooms
         00, 00, 00, 06, 00, 00, 00
-        00, 00, 24, 23, 26, 00, 00
+        00, 28, 24, 23, 26, 00, 00
         00, 00, 25,  8, 27, 00, 00
          9, 10, 11, 22, 15, 16, 17
         05, 06, 12, 13, 14, 00, 18
