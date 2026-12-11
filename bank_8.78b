@@ -61,6 +61,7 @@ load_hills
         if exit_room_index = F_HILLS_CAVE3_I then hills_cave_3
         if exit_room_index = F_HILLS_WF1_I then hills_wf_1
         if exit_room_index = F_HILLS_WF2_I then hills_wf_2
+        if exit_room_index = F_HILLS_PALACE_I then hills_palace
 
         room_index    = F_HILLS_START_I
         menu_map_Xpos = M_HILLS_START_X
@@ -153,7 +154,16 @@ hills_wf_2
         player_Ypos   = F_HILLS_WF2_Y
 ;       player_facing = F_HILLS_WF2_D ; DIR_UP
         player_elevation = 0
-;       goto hills_set_room
+        goto hills_set_room
+
+hills_palace
+        room_index    = F_HILLS_PALACE_I
+        menu_map_Xpos = M_HILLS_PALACE_X
+        menu_map_Ypos = M_HILLS_PALACE_Y
+;       player_Xpos   = F_HILLS_PALACE_X
+        player_Ypos   = F_HILLS_PALACE_Y
+;       player_facing = F_HILLS_PALACE_D ; DIR_DOWN
+        player_elevation = 0
 
 hills_set_room
         characterset hills_ledges
@@ -1313,7 +1323,7 @@ end
 end
 
         data hills_rooms
-        00, 00, 00, 00, 00, 00, 00
+        00, 00, 00, 00, 27, 00, 00
         00, 19, 20, 21, 22, 00, 00
         00, 02, 17, 16, 14, 13, 00
         26, 18, 25, 15, 06, 12, 00

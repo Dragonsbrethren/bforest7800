@@ -173,7 +173,7 @@ plot_palace_room_7
         exit_tileset = T_HILLS
         exit_Xpos = 72
         exit_Ypos = $C0
-        exit_room_index = F_HILLS_START_I
+        exit_room_index = F_HILLS_PALACE_I
         return otherbank
 
 plot_palace_room_8

@@ -195,6 +195,13 @@
             "width": 160,
             "x": -480,
             "y": -384
+        },
+        {
+            "fileName": "hills_room_27.tmx",
+            "height": 192,
+            "width": 160,
+            "x": 320,
+            "y": -960
         }
     ],
     "onlyShowAdjacentMaps": false,

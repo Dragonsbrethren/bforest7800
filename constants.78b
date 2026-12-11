@@ -451,6 +451,14 @@
         const F_HILLS_WF2_Y = $A0
         const F_HILLS_WF2_D = DIR_UP
 
+; PALACE ENTRANCE
+        const M_HILLS_PALACE_X = 70
+        const M_HILLS_PALACE_Y = 64
+        const F_HILLS_PALACE_I = 4
+        const F_HILLS_PALACE_X = (9*8)
+        const F_HILLS_PALACE_Y = $20
+        const F_HILLS_PALACE_D = DIR_DOWN
+
 ;------------------------------------------------------------------------------
 ; CAVES TILESET
 ;------------------------------------------------------------------------------

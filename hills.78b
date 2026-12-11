@@ -82,3 +82,5 @@
         const plot_hills_room_25_hi = #>.plot_hills_room_25
         const plot_hills_room_26_lo = #<.plot_hills_room_26
         const plot_hills_room_26_hi = #>.plot_hills_room_26
+        const plot_hills_room_27_lo = #<.plot_hills_room_27
+        const plot_hills_room_27_hi = #>.plot_hills_room_27
