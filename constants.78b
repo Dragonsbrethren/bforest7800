@@ -505,6 +505,46 @@
         const F_CAVES_WF2_Y = $20
         const F_CAVES_WF2_D = DIR_DOWN
 ;------------------------------------------------------------------------------
+; PALACE TILESET
+;------------------------------------------------------------------------------
+        const M_PALACE_SAVE1_X = 70
+        const M_PALACE_SAVE1_Y = 64
+        const F_PALACE_SAVE1_I = 31
+        const F_PALACE_SAVE1_X = 9*8
+        const F_PALACE_SAVE1_Y = $50
+        const F_PALACE_SAVE1_D = DIR_PRAY
+
+        const M_PALACE_TOWER_L_X = 70
+        const M_PALACE_TOWER_L_Y = 64
+        const F_PALACE_TOWER_L_I = 21
+        const F_PALACE_TOWER_L_Y = $90
+
+        const M_PALACE_TOWER_L_EXIT_X = 70
+        const M_PALACE_TOWER_L_EXIT_Y = 64
+        const F_PALACE_TOWER_L_EXIT_I = 28
+        const F_PALACE_TOWER_L_EXIT_Y = $80
+
+
+        const M_PALACE_TOWER_R_X = 70
+        const M_PALACE_TOWER_R_Y = 64
+        const F_PALACE_TOWER_R_I = 27
+        const F_PALACE_TOWER_R_Y = $90
+
+        const M_PALACE_TOWER_R_EXIT_X = 70
+        const M_PALACE_TOWER_R_EXIT_Y = 64
+        const F_PALACE_TOWER_R_EXIT_I = 34
+        const F_PALACE_TOWER_R_EXIT_Y = $80
+
+        const M_PALACE_UPPER_X = 70
+        const M_PALACE_UPPER_Y = 64
+        const F_PALACE_UPPER_I = 10
+        const F_PALACE_UPPER_Y = $A0
+
+        const M_PALACE_UPPER_EXIT_X = 70
+        const M_PALACE_UPPER_EXIT_Y = 64
+        const F_PALACE_UPPER_EXIT_I = 17
+        const F_PALACE_UPPER_EXIT_Y = $40
+;------------------------------------------------------------------------------
 ; MENU DATA
 ;------------------------------------------------------------------------------
         const MENU_MAIN   = 0
