@@ -448,7 +448,6 @@ prep_inv_bits
           lda pickup_index
           cmp #5
           bcs prep_inv_bits_2
-
           tay
           lda inv_bits,y
           sta pickup_bits1
@@ -578,12 +577,15 @@ pickup_shield
           lda pickup_index
           sec
           sbc #TYPE_SHIELD1
+          sta pickup_index
           tax
           lda player_shield
           bne pickup_shield_no_equip
           ; auto equip the first shield pickup
           stx player_shield
           lda f_shield_pals,x
+          sec
+          sbc #1
           sta shield_pal
           lda shield_def,x
           clc

@@ -384,7 +384,7 @@ plot_shields
           sta sprite_pal
           lda #0
           sta frame
-          jsr .plot_shared_160a
+          jsr .plot_shared_160a_4
           jmp .plot_next
 end
 
@@ -2352,16 +2352,33 @@ pk_boss_test
 
 set_poison_status
           lda #BITS_POISON
-          bne set_status_temp
+          bne set_status_rand
 set_curse_status
           lda #BITS_CURSE
-          bne set_status_temp
+          bne set_status_rand
 set_stone_status
           lda #BITS_STONE
+          pha
           bne set_status_temp
 set_fury_status
           lda #BITS_FURY
+set_status_rand
+          pha
+          ; bypass status effects if invulnerable
+          lda player_flags
+          and #%00000001
+          beq set_status_randomize
+          pla
+          rts
+set_status_randomize
+          jsr randomize
+          cmp #192
+          ; > 192 bypass status effect
+          bcs set_status_temp
+          pla
+          jmp .pc_damage
 set_status_temp
+          pla
           sta temp1
           jsr .set_status
           jmp .pc_damage
