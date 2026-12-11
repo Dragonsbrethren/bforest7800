@@ -9,7 +9,7 @@
  <tileset firstgid="33" name="palace_bridge" tilewidth="8" tileheight="16" tilecount="21" columns="21">
   <image source="../gfx/tiles/palace_bridge.png" width="168" height="16"/>
  </tileset>
- <tileset firstgid="54" name="palace_moon" tilewidth="8" tileheight="16" tilecount="4" columns="3">
+ <tileset firstgid="54" name="palace_moon" tilewidth="8" tileheight="16" tilecount="3" columns="3">
   <image source="../gfx/tiles/palace_moon.png" width="24" height="16"/>
  </tileset>
  <layer id="1" name="Tile Layer 1" width="20" height="12">

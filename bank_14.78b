@@ -382,12 +382,16 @@ end
 end
 
         data palace_room_7_obj
+        TYPE_PHARPY, 3*8, $10, TYPE_PHARPY, 7*8, $10
+        TYPE_PHARPY, 17*8, $10
+        TYPE_DOOR, (9*8)+1, $10
         $00
 end
 
         data palace_room_8_obj
         TYPE_PHARPY, 3*8, $10, TYPE_PHARPY, 7*8, $10
         TYPE_PHARPY, 17*8, $10
+        TYPE_DOOR, (9*8)+1, $30
         $00
 end
 
@@ -422,7 +426,7 @@ end
 end
 
         data palace_room_15_obj
-        TYPE_DOOR, 3*8, $50, TYPE_DOOR, 15*8, $50
+        TYPE_DOOR, (3*8)+1, $50, TYPE_DOOR, (15*8)+1, $50
         TYPE_SHIELD10, 10*8, $68
         $00
 end
@@ -437,6 +441,7 @@ end
 end
 
         data palace_room_18_obj
+        TYPE_DOOR, (9*8)+1, $70
         $00
 end
 
@@ -451,6 +456,7 @@ end
 end
 
         data palace_room_21_obj
+        TYPE_SPARK, 74, $46
         $00
 end
 
@@ -463,6 +469,7 @@ end
 end
 
         data palace_room_23_obj
+        TYPE_DOOR, (9*8)+1, $10
         $00
 end
 

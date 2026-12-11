@@ -106,10 +106,10 @@
    <tile gid="18"/>
    <tile gid="18"/>
    <tile gid="18"/>
-   <tile gid="18"/>
-   <tile gid="18"/>
-   <tile gid="18"/>
-   <tile gid="18"/>
+   <tile gid="6"/>
+   <tile gid="7"/>
+   <tile gid="8"/>
+   <tile gid="22"/>
    <tile gid="18"/>
    <tile gid="18"/>
    <tile gid="5"/>
@@ -126,9 +126,9 @@
    <tile gid="7"/>
    <tile gid="7"/>
    <tile gid="7"/>
-   <tile gid="7"/>
-   <tile gid="7"/>
-   <tile gid="8"/>
+   <tile gid="11"/>
+   <tile gid="9"/>
+   <tile gid="4"/>
    <tile gid="22"/>
    <tile gid="18"/>
    <tile gid="18"/>
