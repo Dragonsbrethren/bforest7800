@@ -329,7 +329,7 @@ torch_tile_unblock_palace
         %00000011, %00000011, %00000010, %00000010, %00000010, %00000010, %00000000
                                                                                      %00000000
         %00000000, %00000000, %00000000, %00000000, %00000000, %00000000, %00000000, %00000001
-        %00000000, %00000000, %00000001, %00000001, %00000000, %00000001, %00000000, %00000000
+        %00000000, %00000000, %00000001, %00000001, %00000000, %00000001, %00000001, %00000001
         %00000000,
                    %00000000, %00000000,
                                          %00000000, %00000000, %00000000,
@@ -421,7 +421,8 @@ end
 end
 
         data palace_room_12_obj
-        TYPE_ZOMBIE, 10*8, $30
+        TYPE_NPC, 10*8, $30
+        TYPE_NPC_CTRL, $E0, $E0
         $00
 end
 
@@ -1998,4 +1999,82 @@ necro_flame_on
           sta object_Ypos+3
           sta object_Ypos+4
           rts
+end
+
+npc_ai
+        asm
+          rts
+end
+
+npc_ctrl_ai
+        asm
+          lda room_index
+          cmp #ROOM_NPC_1
+          beq npc_1
+          cmp #ROOM_NPC_2
+          beq npc_2
+          cmp #ROOM_NPC_3
+          beq npc_3
+          cmp #ROOM_NPC_4
+          beq npc_4
+          cmp #ROOM_NPC_5
+          beq npc_5
+          cmp #ROOM_NPC_6
+          beq npc_6
+
+npc_1
+          lda #%00000001
+          bne npc_dead_check
+npc_2
+          lda #%00000010
+          bne npc_dead_check
+npc_3
+          lda #%00000100
+          bne npc_dead_check
+npc_4
+          lda #%00001000
+          bne npc_dead_check
+npc_5
+          lda #%00010000
+          bne npc_dead_check
+npc_6
+          lda #%00100000
+
+npc_dead_check
+          sta temp1
+          and npc_dead
+          bne npc_remove
+          lda temp1
+          and npc_change
+          bne npc_change_to_zombie
+          lda temp1
+          and npc_flags
+          bne npc_saved
+
+npc_change_to_zombie
+          lda #0
+          sta object_type+2
+          rts
+
+npc_saved
+npc_remove
+          lda #0
+          sta object_type+1
+          sta object_type+2
+          rts
+end
+
+obj_npc_stats
+        asm
+          ldx obj_index
+          lda #1
+          sta object_hp,x
+          lda #255
+          sta object_def,x
+          sta object_mdef,x
+          lda #<.plot_bank1_160a_8
+          sta object_spr_ptr_lo,x
+          lda #>.plot_bank1_160a_8
+          sta object_spr_ptr_hi,x
+          jmp .obj_next_stats
 end

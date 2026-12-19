@@ -55,6 +55,8 @@
         <.obj_boss_stats
         <.obj_boss_stats
         <.obj_boss_stats
+        <.obj_npc_stats
+        <.obj_boss_stats
 end
 
         data object_stats_hi
@@ -113,5 +115,7 @@ end
         >.obj_boss_stats
         >.obj_boss_stats
         >.obj_boss_stats
+        >.obj_boss_stats
+        >.obj_npc_stats
         >.obj_boss_stats
 end

@@ -328,6 +328,9 @@
         autodim byte demo_end
         autodim byte shadow_offset
         autodim byte room_item_spawn
+        autodim byte npc_flags
+        autodim byte npc_dead
+        autodim byte npc_change
 
         autodim byte chant_input
         autodim byte spell_index

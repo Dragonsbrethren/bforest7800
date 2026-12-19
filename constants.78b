@@ -559,6 +559,13 @@
         const M_PALACE_UPPER_EXIT_Y = 64
         const F_PALACE_UPPER_EXIT_I = 17
         const F_PALACE_UPPER_EXIT_Y = $40
+
+        const ROOM_NPC_1 = 16
+        const ROOM_NPC_2 = 18
+        const ROOM_NPC_3 = 21
+        const ROOM_NPC_4 = 27
+        const ROOM_NPC_5 = 30
+        const ROOM_NPC_6 = 32
 ;------------------------------------------------------------------------------
 ; MENU DATA
 ;------------------------------------------------------------------------------

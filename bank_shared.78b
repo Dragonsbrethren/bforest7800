@@ -1914,7 +1914,7 @@ cc_loop
           lda object_Ypos,x
           sta Yposition
           lda object_type,x
-          cmp #TYPE_FOREST_SPAWN
+          cmp #OBJ_NPC_START
           bcc cc_static
           cmp #TYPE_NECRO_SPAWN+1
           bcc .cc_next

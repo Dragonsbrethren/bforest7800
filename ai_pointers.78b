@@ -55,6 +55,8 @@
         <.hills_boss_ai
         <.caves_boss_ai
         <.necro_boss_ai
+        <.npc_ai
+        <.npc_ctrl_ai
         0
         <.castle_spawner_ai
 end
@@ -116,6 +118,8 @@ end
         >.hills_boss_ai
         >.caves_boss_ai
         >.necro_boss_ai
+        >.npc_ai
+        >.npc_ctrl_ai
         0
         >.castle_spawner_ai
 end
