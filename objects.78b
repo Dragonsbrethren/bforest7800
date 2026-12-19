@@ -66,7 +66,7 @@
         const OBJ_NPC_START     =  TYPE_NPC
         const TYPE_NPC          =  56
         const TYPE_NPC_CTRL     =  57
-        const OBJ_STAT_END =  TYPE_NECRO_BOSS
+        const OBJ_STAT_END =  TYPE_NPC_CTRL
         const TYPE_SPAWN_START = TYPE_FOREST_SPAWN
         const TYPE_FOREST_SPAWN =  58
         const TYPE_CASTLE_SPAWN =  59
@@ -1016,6 +1016,10 @@
         const NECROBOLT_DELAY_TIME = 25
         const NECROBOLT_MAX = 5
         const F_NECROBOLT = 0
+
+        ; NPC
+
+        const NPC_SPARK_TIME = 40
 
         ; FAMILIARS
         const FAMILIAR_OBJ_START = TYPE_F_FAIRY - 1

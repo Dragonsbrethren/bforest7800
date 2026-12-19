@@ -2003,6 +2003,25 @@ end
 
 npc_ai
         asm
+          lda object_flags,x
+          and #%10000000
+          bne npc_transform_timer
+          rts
+npc_transform_timer
+          dec object_timer,x
+          beq npc_transform
+          bmi npc_init_timer
+          rts
+
+npc_transform
+          jsr .load_zombie_stats
+          lda #TYPE_ZOMBIE
+          sta object_type,x
+          rts
+
+npc_init_timer
+          lda #NPC_SPARK_TIME
+          sta object_timer,x
           rts
 end
 
@@ -2044,17 +2063,48 @@ npc_dead_check
           sta temp1
           and npc_dead
           bne npc_remove
+npc_change_check
           lda temp1
           and npc_change
           bne npc_change_to_zombie
+npc_saved_check
           lda temp1
           and npc_flags
           bne npc_saved
 
-npc_change_to_zombie
-          lda #0
-          sta object_type+2
+npc_start_change
+          lda #%10000000
+          ora object_flags+1
+          sta object_flags+1
+
+npc_monitor
+          ; every frame, check if the NPC is still alive
+          lda object_type+1
+          beq npc_killed
+          cmp #TYPE_ZOMBIE
+          beq npc_change_to_zombie
+npc_return
           rts
+
+npc_change_to_zombie
+        ; grab the NPC bit
+          lda temp1
+          ; merge it into the lists that need to change
+          ora npc_change
+          sta npc_change
+          lda object_type+1
+          cmp #TYPE_ZOMBIE
+          beq npc_return
+          ; run the last part of the NPC transformation
+          ldx #1
+          jmp npc_transform
+
+npc_killed
+          ; grab the NPC bit
+          lda temp1
+          ; merge it into the list of dead NPCs
+          ora npc_dead
+          sta npc_dead
 
 npc_saved
 npc_remove
@@ -2072,9 +2122,13 @@ obj_npc_stats
           lda #255
           sta object_def,x
           sta object_mdef,x
-          lda #<.plot_bank1_160a_8
+          lda #1
+          sta object_frame,x
+          lda #0
+          sta object_pal,x
+          lda #<.plot_bank1_160b
           sta object_spr_ptr_lo,x
-          lda #>.plot_bank1_160a_8
+          lda #>.plot_bank1_160b
           sta object_spr_ptr_hi,x
           jmp .obj_next_stats
 end

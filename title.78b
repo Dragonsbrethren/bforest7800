@@ -216,6 +216,9 @@ title_new_game_special
         m_spell_bits_2  = %00000000
         m_key_bits = %00000111
         m_map_bits = %00001111
+        npc_flags  = %00000000
+        npc_dead   = %00000000
+        npc_change = %00000000
         goto title_new_game_qtys
 
 title_new_game_normal
@@ -243,6 +246,9 @@ title_new_game_normal
         m_spell_bits_2  = %00000000
         m_key_bits = %00000000
         m_map_bits = %00000000
+        npc_flags  = %00000000
+        npc_dead   = %00000000
+        npc_change = %00000000
 title_new_game_qtys
         save_room_index = 0
         ; zero out the item quantity array so items can't be smuggled into new game

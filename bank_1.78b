@@ -340,6 +340,10 @@ plot_bank1_160a
         plotsprite door0 sprite_pal Xposition Yposition frame
         return thisbank
 
+plot_bank1_160b
+        plotsprite villager0 sprite_pal Xposition Yposition frame
+        goto plot_next
+
 update_hud
         asm
           ldx #HP_BAR_OBJECT
