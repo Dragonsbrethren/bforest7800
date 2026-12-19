@@ -119,11 +119,11 @@ load_palace
         if exit_room_index = F_PALACE_UPPER_EXIT_I then palace_load_upper_exit
 
 palace_start
-        room_index = 38
+        room_index = 45
         menu_map_Xpos = 78
         menu_map_Ypos = 160
         player_Xpos = 9*8
-        player_Ypos = $90
+        player_Ypos = $B0
         player_facing = DIR_UP
         goto palace_set_room
 
@@ -269,7 +269,7 @@ palace_normal_pal
         P5C2 = getfade(PAL_P_DKTILE, black)
         P5C3 = getfade(PAL_P_LTTILE, black)
         P6C2 = getfade(PAL_P_DKSTAT, black)
-        P6C3 = getfade(PAL_P_LTSTAT, black)
+        P6C3 = getfade(PAL_P_LTSTAT)
         P7C1 = PAL_BLACK
         P7C2 = getfade(PAL_P_DKZOMB, black)
         P7C3 = getfade(PAL_P_LTZOMB)
@@ -392,8 +392,7 @@ end
 end
 
         data palace_room_7_obj
-        TYPE_PHARPY, 3*8, $10, TYPE_PHARPY, 7*8, $10
-        TYPE_PHARPY, 17*8, $10
+        TYPE_PBAT_SPAWNER, $E0, $E0
         TYPE_DOOR, (9*8)+1, $10
         $00
 end

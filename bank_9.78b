@@ -290,5 +290,8 @@ plot_hills_room_27
         menu_map_room[menu_map_index_2] = ROOMR_UD
         memcpy map12 hills_room_27 240
         plotmapfile tiled/hills_room_27.tmx map12 0 1 20 12
+        exit_tileset = T_PALACE
+        exit_Xpos = (9*8)
+        exit_Ypos = $10
         return otherbank
         
