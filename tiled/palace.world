@@ -195,6 +195,13 @@
             "width": 160,
             "x": 160,
             "y": -768
+        },
+        {
+            "fileName": "palace_room_28.tmx",
+            "height": 192,
+            "width": 160,
+            "x": -320,
+            "y": -960
         }
     ],
     "onlyShowAdjacentMaps": false,

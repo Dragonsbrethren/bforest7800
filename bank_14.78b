@@ -974,13 +974,13 @@ pdragon_walk_forward_intro
 pdragon_walk_back
 pdragon_set_dir_back
           lda object_Xpos,x
-;          cmp #128
-;          bcc pdragon_set_dir_forward
+          cmp #32
+          bcc pdragon_set_dir_forward
           lda #DIR_LEFT
           bne pdragon_set_speed
 pdragon_set_dir_forward
           lda object_Xpos,x
-          cmp #72
+          cmp #128
           bcs pdragon_set_dir_back
           lda #DIR_RIGHT
 pdragon_set_speed
@@ -1002,8 +1002,7 @@ pdragon_anim
           lda #1
           sta object_frame,x
 end
-          playsfx sfx_pdragonstomp
-          shakescreen lo
+          if animation_frame = 1 then playsfx sfx_pdragonstomp : shakescreen lo
           asm
 pdragon_return
           rts
@@ -1034,10 +1033,10 @@ pdragon_move
           beq pdragon_move_done
           lda player_Xpos
           cmp object_Xpos,x
-          bcs pdragon_move_back
-          lda object_facing,x
-          cmp #DIR_RIGHT
-          beq pdragon_move_back
+          bcc pdragon_move_back
+          jsr randomize
+          cmp #32
+          bcc pdragon_move_back
           jmp pdragon_set_dir_forward
 pdragon_move_back
           jmp pdragon_set_dir_back
