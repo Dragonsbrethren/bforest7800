@@ -2014,10 +2014,9 @@ npc_transform_timer
           rts
 
 npc_transform
-          jsr .load_zombie_stats
           lda #TYPE_ZOMBIE
           sta object_type,x
-          rts
+          jmp .load_zombie_stats
 
 npc_init_timer
           lda #NPC_SPARK_TIME
@@ -2073,28 +2072,30 @@ npc_saved_check
           bne npc_saved
 
 npc_start_change
-          lda #%10000000
-          ora object_flags+1
-          sta object_flags+1
-
-npc_monitor
-          ; every frame, check if the NPC is still alive
+          ; dead NPC needs killed flag set
           lda object_type+1
           beq npc_killed
+          ; Zombie NPC shouldn't reload stats
           cmp #TYPE_ZOMBIE
-          beq npc_change_to_zombie
+          beq npc_change_set
+          lda #%10000000
+          sta object_flags+1
+
 npc_return
           rts
 
-npc_change_to_zombie
+npc_change_set
         ; grab the NPC bit
           lda temp1
           ; merge it into the lists that need to change
           ora npc_change
           sta npc_change
+npc_change_to_zombie
           lda object_type+1
-          cmp #TYPE_ZOMBIE
-          beq npc_return
+          beq npc_killed
+          ; see if the object is already a zombie so stats aren't reset
+          cmp #TYPE_NPC
+          bne npc_return
           ; run the last part of the NPC transformation
           ldx #1
           jmp npc_transform
