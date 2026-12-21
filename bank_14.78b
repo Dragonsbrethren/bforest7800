@@ -2030,6 +2030,8 @@ npc_transform
 npc_init_timer
           lda #NPC_SPARK_TIME
           sta object_timer,x
+          lda #TYPE_NPC_SPARK
+          sta object_type+3
           rts
 end
 
@@ -2154,3 +2156,164 @@ npc_pal
           sta object_spr_ptr_hi,x
           jmp .obj_next_stats
 end
+
+npc_spark_ai
+        if animation_frame then playsfx sfx_ribbit
+        asm
+          ldx index
+npc_spark_dec_timer
+          dec object_timer,x
+          bmi npc_spark_init
+          beq npc_spark_done
+          inc object_Ypos,x
+          lda object_Ypos,x
+          cmp object_Ydest,x
+          bne npc_spark_wave
+          rts
+npc_spark_wave
+          lda object_Xdir,x
+          cmp #DIR_RIGHT
+          beq npc_spark_wave_right
+npc_spark_wave_left
+          lda object_Xdest,x
+          sec
+          sbc #NPC_SPARK_LEFT_MAX
+          cmp object_Xpos,x
+          bcs npc_spark_wave_right
+          dec object_Xpos,x
+          lda #DIR_LEFT
+          sta object_Xdir,x
+          rts
+npc_spark_wave_right
+          lda object_Xdest,x
+          clc
+          adc #NPC_SPARK_RIGHT_MAX
+          cmp object_Xpos,x
+          bcc npc_spark_wave_left
+          inc object_Xpos,x
+          lda #DIR_RIGHT
+          sta object_Xdir,x
+          rts
+
+npc_spark_done
+          lda #0
+          sta object_type,x
+end
+        playsfx sfx_shouty
+        asm
+          ldx index
+          rts
+
+npc_spark_init
+          lda #255
+          sta object_hp,x
+          lda #0
+          sta object_vel_cap_hi,x
+          sta object_speed_hi,x
+          sta object_vel_cap_lo,x
+          sta object_speed_lo,x
+          sta object_damage,x
+          sta object_flags,x
+          sta object_elem_atk,x
+          sta object_friction_hi,x
+          sta object_friction_lo,x
+          lda #NECROSPARK_FLAGS
+          sta object_flags,x
+          lda #F_NECROSPARK
+          sta object_frame,x
+          lda #NECROSPARK_PAL
+          sta object_pal,x
+          lda #<.plot_spark
+          sta object_spr_ptr_lo,x
+          lda #>.plot_spark
+          sta object_spr_ptr_hi,x
+          lda object_Xpos+1
+          clc
+          adc #4
+          sta object_Xpos,x
+          sta object_Xdest,x
+          lda object_Ypos+1
+          sta object_Ydest,x
+          lda #$10
+          sta object_Ypos,x
+          lda #NPC_SPARK_TIME
+          sta object_timer,x
+          rts
+end
+
+        data sfx_shouty
+        $10,$10,$00 ; version, priority, frames per chunk
+        $19,$04,$01 ; first chunk of freq,channel,volume
+        $19,$04,$04
+        $12,$04,$09
+        $12,$04,$09
+        $12,$04,$09
+        $11,$04,$07
+        $11,$04,$07
+        $12,$04,$08
+        $12,$04,$08
+        $12,$04,$07
+        $12,$04,$07
+        $12,$04,$0b
+        $0f,$04,$09
+        $0f,$04,$09
+        $0f,$04,$09
+        $0f,$04,$09
+        $12,$04,$08
+        $11,$04,$0b
+        $0f,$04,$0b
+        $11,$04,$0d
+        $11,$04,$0e
+        $11,$04,$0e
+        $12,$04,$0d
+        $11,$04,$0f
+        $11,$04,$0f
+        $11,$04,$0f
+        $11,$04,$0f
+        $11,$04,$0c
+        $11,$04,$0b
+        $11,$04,$0b
+        $12,$04,$0b
+        $11,$04,$0a
+        $11,$04,$0b
+        $12,$04,$0b
+        $12,$04,$0d
+        $12,$04,$0d
+        $0f,$04,$0a
+        $12,$04,$0a
+        $12,$04,$07
+        $15,$04,$06
+        $15,$04,$06
+        $19,$04,$04
+        $1b,$04,$02
+        $01,$06,$01
+        $0d,$06,$01
+ $00,$00,$00
+end
+
+        data sfx_ribbit
+        $10,$10,$00 ; version, priority, frames per chunk
+        $0c,$06,$04 ; first chunk of freq,channel,volume
+        $19,$06,$0f
+        $19,$06,$0f
+        $19,$06,$0f
+        $0c,$06,$09
+        $19,$06,$0f
+        $19,$06,$0f
+        $08,$06,$06
+        $19,$06,$0f
+        $19,$06,$0f
+        $19,$06,$0f
+        $19,$06,$0f
+        $08,$06,$07
+        $19,$06,$0f
+        $19,$06,$0d
+        $19,$06,$0f
+        $19,$06,$0c
+        $19,$06,$0d
+        $19,$06,$05
+        $19,$06,$09
+        $19,$06,$03
+        $19,$06,$04
+        $00,$00,$00
+        end
