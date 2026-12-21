@@ -564,6 +564,7 @@ pickup_sword
           lda pickup_index
           sec
           sbc #TYPE_SWORD1
+          sta pickup_index
           tax
           lda pickup_swords_lo,x
           sta pickup_ptr_lo
