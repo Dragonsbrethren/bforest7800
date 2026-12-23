@@ -66,14 +66,15 @@
         const OBJ_NPC_START     =  TYPE_NPC
         const TYPE_NPC          =  56
         const TYPE_NPC_CTRL     =  57
-        const OBJ_STAT_END =  TYPE_NPC_CTRL
+        const TYPE_FOREST_NPC   =  58
+        const OBJ_STAT_END =  TYPE_FOREST_SPAWN
         const TYPE_SPAWN_START = TYPE_FOREST_SPAWN
-        const TYPE_FOREST_SPAWN =  58
-        const TYPE_CASTLE_SPAWN =  59
-        const TYPE_RIVER_SPAWN  =  60
-        const TYPE_HILLS_SPAWN  =  61
-        const TYPE_CAVES_SPAWN  =  62
-        const TYPE_NECRO_SPAWN  =  63
+        const TYPE_FOREST_SPAWN =  59
+        const TYPE_CASTLE_SPAWN =  60
+        const TYPE_RIVER_SPAWN  =  61
+        const TYPE_HILLS_SPAWN  =  62
+        const TYPE_CAVES_SPAWN  =  63
+        const TYPE_NECRO_SPAWN  =  64
         const TYPE_SPAWNER      = 128
         const TYPE_SKELSWORD    = 129
         const TYPE_PROJECTILE   = TYPE_SKELSWORD
@@ -1023,6 +1024,8 @@
         const NPC_SPARK_TIME = 40
         const NPC_SPARK_LEFT_MAX = 3
         const NPC_SPARK_RIGHT_MAX = 3
+
+        const FOREST_NPC_ROOM = 14
 
         ; FAMILIARS
         const FAMILIAR_OBJ_START = TYPE_F_FAIRY - 1

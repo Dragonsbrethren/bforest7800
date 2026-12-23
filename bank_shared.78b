@@ -1916,6 +1916,10 @@ cc_loop
           lda object_type,x
           cmp #OBJ_NPC_START
           bcc cc_static
+          cmp #TYPE_FOREST_NPC
+          bne cc_necro_spawn
+          jmp .forest_npc_collide
+cc_necro_spawn
           cmp #TYPE_NECRO_SPAWN+1
           bcc .cc_next
 cc_static
@@ -1974,7 +1978,7 @@ cc_door
           bcs .cc_pickup
 end
         temp1 = Xposition - 4
-        if temp1 < player_Xpos && (temp1 + 16) >= player_Xpos && Yposition < player_Ypos && (Yposition + 16) >= player_Ypos then pickup_object
+        if temp1 < player_Xpos && (temp1 + 16) >= player_Xpos && (Yposition-16) < player_Ypos && (Yposition + 16) >= player_Ypos then pickup_object
         goto cc_next
 
 cc_pickup
