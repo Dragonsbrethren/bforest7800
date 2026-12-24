@@ -101,7 +101,7 @@ title_demo_menu
         goto main
 
 title_flash
-        if demo_num <> 2 && demo_num <> 4 then plotchars 'BETA  11-07-2026' 0 48 10
+        if demo_num <> 2 && demo_num <> 4 then plotchars 'BETA  12-24-2026' 0 48 10
 ;       if demo_num <> 2 && demo_num <> 4 then plotchars 'PORTLAND RETRO GAMING EXPO' 0 8 10
 ;       if demo_num <> 2 && demo_num <> 4 then plotchars '2026 DEMO' 0 116 10
         ; Whether the player pushes 1 or 2 determine's the game's default action button
@@ -356,7 +356,7 @@ title_credits
 
 spell_tutorial
 
-        alphachars '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz @-.`'
+        alphachars '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz @-.`,'
         characterset font
         bg_color = 0
         plotchars 'Fireball Tome Obtained'    0 36 3
@@ -365,6 +365,62 @@ spell_tutorial
         plotchars 'then press a direction'    0 36 7
         plotchars 'to cast the spell.'        0 44 8
         plotchars 'Fireballs can burn bushes' 0 28 10
+        savescreen
+        goto main
+
+rescue_innkeeper
+        alphachars '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz @-.`,'
+        characterset font
+        bg_color = 0
+        plotchars 'Johanna has rescured'    0 36 3
+        plotchars 'Adela, the innkeeper.'    0 36 4
+        plotchars 'Free room and board'     0 36 6
+        plotchars 'available at the'    0 36 7
+        plotchars 'Rosenwald Inn.'        0 44 8
+        savescreen
+        goto main
+
+rescue_armorer
+        alphachars '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz @-.`,'
+        characterset font
+        bg_color = 0
+        plotchars 'Johanna has rescured'    0 36 3
+        plotchars 'Haldor, the armorer.'    0 36 4
+        plotchars 'Armor available'     0 36 6
+        plotchars 'in Rosenwald.'    0 36 7
+        savescreen
+        goto main
+
+rescue_merchant
+        alphachars '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz @-.`,'
+        characterset font
+        bg_color = 0
+        plotchars 'Johanna has rescured'    0 36 3
+        plotchars 'Kaspar, the merchant.'    0 36 4
+        plotchars 'Sundries available'     0 36 6
+        plotchars 'in Rosenwald.'    0 36 7
+        savescreen
+        goto main
+
+rescue_witch
+        alphachars '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz @-.`,'
+        characterset font
+        bg_color = 0
+        plotchars 'Johanna has rescured'    0 36 3
+        plotchars 'Ilse, the witch.'    0 36 4
+        plotchars 'Magical tomes available'     0 36 6
+        plotchars 'in Rosenwald.'    0 36 7
+        savescreen
+        goto main
+
+rescue_mystic
+        alphachars '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz @-.`,'
+        characterset font
+        bg_color = 0
+        plotchars 'Johanna has rescured'    0 36 3
+        plotchars 'Greta, the seer.'    0 36 4
+        plotchars 'Hints available at the'     0 36 6
+        plotchars 'mystic^ hovel.'    0 36 7
         savescreen
         goto main
         

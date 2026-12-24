@@ -1416,7 +1416,6 @@ end
         ldy object_type,x
         cpy #TYPE_PROJECTILE
         bcs move_test_up_proj2
-        clc
         adc #8
         jmp move_test_up_peekX_2
 move_test_up_proj2
@@ -1502,7 +1501,7 @@ move_test_down
 move_test_down_no_fly
           lda object_Xpos,x
           ldy object_type,x
-          cmp #TYPE_PROJECTILE
+          cpy #TYPE_PROJECTILE
           bcs move_test_down_proj
           clc
           adc #3
@@ -1515,7 +1514,7 @@ move_test_down_proj
           cpy #TYPE_PROJECTILE
           bcs move_test_down_proj2
           adc #15
-          bne move_test_down_peekY
+          jmp move_test_down_peekY
 move_test_down_proj2
           clc
           adc #5
@@ -1735,7 +1734,7 @@ end
         asm
         lda object_Ypos,x
         ldy object_type,x
-        cmp #TYPE_PROJECTILE
+        cpy #TYPE_PROJECTILE
         bcs move_test_right_proj2
         clc
         adc #15
