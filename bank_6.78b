@@ -502,7 +502,7 @@ end
 end
 
         data river_room_24_obj
-        TYPE_SWORD7, 76, $40
+        TYPE_RIVER_NPC, 76, $40
         $00
 end
 
@@ -571,7 +571,7 @@ end
         %00000000, %00000011, %00000011, %00000011, %00000011, %00000011, %00000011, %00000011,
         %00000011, %00000011,
                               %00010010, %00010010, %00010010, %00000000, %00000010, %00100010,
-        %00100010, %00100010, %01000010, %01000010, %01000010,
+        %00000010, %00100010, %01000010, %01000010, %00000010,
                                                                %00000110, %00000111, %00000110,
         %00000000, %00000110, %00000110, %00000110, %00000110, %00000110, %00000110, %00000000,
         %00000000, %00000000, %00000000, %00000000, %00000000, %00000000, %00000000, %00000000,
@@ -585,7 +585,18 @@ end
 
 torch_tile_block_river
         ; block with a floatable tile so projectiles can hit torch
-        pokechar current_map peekX peekY 20 14 $2C
+        torch_tile = peekchar(current_map, peekX, peekY, 20, 14)
+        ; default blank ground tile
+        block_tile = 48
+        ; shadowed top right
+        if torch_tile =  24 then block_tile = 180
+        ; shadowed right
+        if torch_tile =  26 then block_tile = 184
+        ; shadowed top
+        if torch_tile =  30 then block_tile = 56
+        ; shadowed top left
+        if torch_tile =  32 then block_tile = 182
+        pokechar current_map peekX peekY 20 14 block_tile
         if object_type[index] <> TYPE_DOOR_LOCK then goto torch_tile_block_set_flag
         ; doors need to block a second tile to the right of the first
         peekX = peekX + 1
@@ -593,8 +604,13 @@ torch_tile_block_river
         goto torch_tile_block_set_flag
 
 torch_tile_unblock_river
-        ; the poked tile doesn't affect visuals since those are plotted from ROM
-        pokechar current_map peekX peekY 20 14 0
+        block_tile = peekchar(current_map, peekX, peekY, 20, 14)
+        if block_tile =  48 then torch_tile = 2
+        if block_tile =  56 then torch_tile = 30
+        if block_tile = 180 then torch_tile = 24
+        if block_tile = 182 then torch_tile = 32
+        if block_tile = 184 then torch_tile = 26
+        pokechar current_map peekX peekY 20 14 torch_tile
         goto kill_torch_done
 
 ;==============================================================================
@@ -1514,6 +1530,42 @@ obj_warg_stats
           sta object_spr_ptr_hi,x
 end
         goto obj_next_stats
+
+river_npc_ai
+        asm
+          lda npc_flags
+          and #%00000100
+          beq river_npc_return
+          lda #0
+          sta object_type,x
+river_npc_return
+          rts
+end
+
+obj_river_npc_stats
+        asm
+          ldx obj_index
+          lda #1
+          sta object_hp,x
+          lda #255
+          sta object_def,x
+          sta object_mdef,x
+          lda #2
+          sta object_frame,x
+          lda #0
+          sta object_pal,x
+          lda #<.plot_bank1_160b
+          sta object_spr_ptr_lo,x
+          lda #>.plot_bank1_160b
+          sta object_spr_ptr_hi,x
+          jmp .obj_next_stats
+end
+
+river_npc_collide
+        temp1 = Xposition - 4
+        temp2 = Yposition - 8
+        if boxcollision(temp1, temp2, 2, 32, player_Xpos, player_Ypos, 12, 16) then npc_flags{0} = 1
+        goto cc_next
 
 plot_octopus
         plotsprite octopus0 sprite_pal Xposition Yposition frame

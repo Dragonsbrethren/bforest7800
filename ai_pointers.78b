@@ -58,6 +58,7 @@
         <.npc_ai
         <.npc_ctrl_ai
         <.forest_npc_ai
+        <.river_npc_ai
         0
         <.castle_spawner_ai
 end
@@ -122,6 +123,7 @@ end
         >.npc_ai
         >.npc_ctrl_ai
         >.forest_npc_ai
+        >.river_npc_ai
         0
         >.castle_spawner_ai
 end
