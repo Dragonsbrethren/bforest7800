@@ -42,6 +42,9 @@
         incgraphic gfx/sprites/c_slime1.png 160A 0 3 1 2
         incgraphic gfx/sprites/c_minislime0.png 160A 0 3 1 2
         incgraphic gfx/sprites/c_minislime1.png 160A 0 3 1 2
+        incgraphic gfx/sprites/bell0.png 160A 1 0 2 3
+        incgraphic gfx/sprites/bell1.png 160A 1 0 2 3
+        incgraphic gfx/sprites/bell2.png 160A 1 0 2 3
         incgraphic gfx/sprites/lightning2.png 160A 0 3 2 1
         incgraphic gfx/sprites/lightning3.png 160A 0 3 2 1
 
