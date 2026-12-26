@@ -45,6 +45,8 @@
         incgraphic gfx/sprites/lightning2.png 160A 0 3 2 1
         incgraphic gfx/sprites/lightning3.png 160A 0 3 2 1
 
+        incmapfile tiled/castle_room_1.tmx
+        incmapfile tiled/castle_room_2.tmx
         incmapfile tiled/castle_room_3.tmx
         incmapfile tiled/castle_room_4.tmx
         incmapfile tiled/castle_room_5.tmx
@@ -58,7 +60,6 @@
         incmapfile tiled/castle_room_13.tmx
         incmapfile tiled/castle_room_14.tmx
         incmapfile tiled/castle_room_15.tmx
-        incmapfile tiled/castle_room_16.tmx
         incmapfile tiled/castle_room_17.tmx 
         incmapfile tiled/castle_room_18.tmx
         incmapfile tiled/castle_room_19.tmx
@@ -69,12 +70,10 @@
         incmapfile tiled/castle_room_24.tmx
         incmapfile tiled/castle_room_25.tmx
         incmapfile tiled/castle_room_26.tmx
-        incmapfile tiled/castle_room_1.tmx
-        incmapfile tiled/castle_room_2.tmx
 
         incrmtfile cathedral.rmta
+        incrmtfile cathedral_battle.rmta
 
-;       incrmtfile cathedral.rmta
         const plot_castle_room_0_lo = #<.plot_castle_room_0
         const plot_castle_room_0_hi = #>.plot_castle_room_0
         const plot_castle_room_1_lo = #<.plot_castle_room_1
@@ -223,6 +222,7 @@ end
         pokechar current_map 10 1 20 14 $70
         return thisbank
 
+        dmahole 0 noflow
 load_castle
         if !first_load then castle_rooms
         first_load = 0
@@ -258,7 +258,6 @@ castle_demo
         player_facing = DIR_LEFT
         goto castle_rooms
 
-        dmahole 0 noflow
 castle_cave
         room_index    = F_CASTLE_CAVE_I 
         menu_map_Xpos = M_CASTLE_CAVE_X
@@ -315,8 +314,6 @@ init_castle
         clc
         adc #1
         sta menu_map_index_2
-        cpx #3
-        bcc .castle_room_bank_4
 end
         stoprmt
         asm
@@ -327,10 +324,6 @@ end
           sta $0457
 end
         gosub castle_room_bank_5 bank5
-        goto castle_start_music
-
-castle_room_bank_4
-        gosub castle_room_bank_4_load
 
 castle_start_music
         startrmt
@@ -395,27 +388,6 @@ castle_shared_pals
         bg_color = flash_color
         incbasic shared_pals.78b
         goto palette_done
-
-
-plot_castle_room_0
-plot_castle_room_1
-        menu_map_room[menu_map_index] = 2
-        menu_map_room[menu_map_index_2] = 3
-        memcpy map12 castle_room_1 240
-        plotmapfile tiled/castle_room_1.tmx castle_room_1 0 1 20 12
-        locked_zone = 0
-        exit_tileset = T_FOREST
-        exit_Xpos = 9*8
-        exit_Ypos = $C0
-        exit_room_index = F_FOREST_CATHEDRAL_I
-plot_castle_bank5_return
-        return thisbank
-plot_castle_room_2
-        menu_map_room[menu_map_index] = 10
-        menu_map_room[menu_map_index_2] = 11
-        plotmapfile tiled/castle_room_2.tmx castle_room_2 0 1 20 12
-        memcpy map12 castle_room_2 240
-        return thisbank
 
         data castle_room_0_obj
         $00
