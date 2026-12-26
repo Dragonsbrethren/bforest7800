@@ -28,13 +28,15 @@
         incmapfile tiled/hills_room_25.tmx
         incmapfile tiled/hills_room_26.tmx
         incmapfile tiled/hills_room_27.tmx
+        incmapfile tiled/hills_room_28.tmx
+        incmapfile tiled/hills_room_29.tmx
 
         data hills_map_b9_lo
         plot_hills_room_0_lo, plot_hills_room_1_lo, plot_hills_room_2_lo, plot_hills_room_3_lo, plot_hills_room_4_lo, plot_hills_room_5_lo
         plot_hills_room_6_lo, plot_hills_room_7_lo, plot_hills_room_8_lo, plot_hills_room_9_lo, plot_hills_room_10_lo, plot_hills_room_11_lo
         plot_hills_room_12_lo, plot_hills_room_13_lo, plot_hills_room_14_lo, plot_hills_room_15_lo, plot_hills_room_16_lo, plot_hills_room_17_lo
         plot_hills_room_18_lo, plot_hills_room_19_lo, plot_hills_room_20_lo, plot_hills_room_21_lo, plot_hills_room_22_lo, plot_hills_room_23_lo
-        plot_hills_room_24_lo, plot_hills_room_25_lo, plot_hills_room_26_lo, plot_hills_room_27_lo
+        plot_hills_room_24_lo, plot_hills_room_25_lo, plot_hills_room_26_lo, plot_hills_room_27_lo, <.plot_hills_room_28, <.plot_hills_room_29
 end
 
         data hills_map_b9_hi
@@ -42,7 +44,7 @@ end
         plot_hills_room_6_hi, plot_hills_room_7_hi, plot_hills_room_8_hi, plot_hills_room_9_hi, plot_hills_room_10_hi, plot_hills_room_11_hi
         plot_hills_room_12_hi, plot_hills_room_13_hi, plot_hills_room_14_hi, plot_hills_room_15_hi, plot_hills_room_16_hi, plot_hills_room_17_hi
         plot_hills_room_18_hi, plot_hills_room_19_hi, plot_hills_room_20_hi, plot_hills_room_21_hi, plot_hills_room_22_hi, plot_hills_room_23_hi
-        plot_hills_room_24_hi, plot_hills_room_25_hi, plot_hills_room_26_hi, plot_hills_room_27_hi
+        plot_hills_room_24_hi, plot_hills_room_25_hi, plot_hills_room_26_hi, plot_hills_room_27_hi, >.plot_hills_room_28, >.plot_hills_room_29
 end
 
 hills_room_bank_9
@@ -112,8 +114,8 @@ plot_hills_room_10
         return otherbank
 
 plot_hills_room_11
-        menu_map_room[menu_map_index] = ROOML_UDL
-        menu_map_room[menu_map_index_2] = ROOMR_UD
+        menu_map_room[menu_map_index] = ROOML_UL
+        menu_map_room[menu_map_index_2] = ROOMR_UR
         memcpy map12 hills_room_11 240
         plotmapfile tiled/hills_room_11.tmx map12 0 1 20 12
         alt_palette    = 1
@@ -293,5 +295,20 @@ plot_hills_room_27
         exit_tileset = T_PALACE
         exit_Xpos = (9*8)
         exit_Ypos = $10
+        return otherbank
+        
+plot_hills_room_28
+        menu_map_room[menu_map_index] = ROOML_UL
+        menu_map_room[menu_map_index_2] = ROOMR_U
+        memcpy map12 hills_room_28 240
+        plotmapfile tiled/hills_room_28.tmx map12 0 1 20 12
+        alt_palette    = 1
+        return otherbank
+        
+plot_hills_room_29
+        menu_map_room[menu_map_index] = ROOML_DL
+        menu_map_room[menu_map_index_2] = ROOMR_D
+        memcpy map12 hills_room_29 240
+        plotmapfile tiled/hills_room_29.tmx map12 0 1 20 12
         return otherbank
         

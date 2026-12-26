@@ -1564,7 +1564,7 @@ end
 river_npc_collide
         temp1 = Xposition - 4
         temp2 = Yposition - 8
-        if boxcollision(temp1, temp2, 2, 32, player_Xpos, player_Ypos, 12, 16) then npc_flags{0} = 1
+        if boxcollision(temp1, temp2, 2, 32, player_Xpos, player_Ypos, 12, 16) then npc_flags{2} = 1
         goto cc_next
 
 plot_octopus

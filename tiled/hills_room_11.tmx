@@ -9,10 +9,10 @@
  <tileset firstgid="63" name="hills_water" tilewidth="8" tileheight="16" tilecount="11" columns="11">
   <image source="../gfx/tiles/hills_water.png" width="88" height="16"/>
  </tileset>
- <tileset firstgid="74" name="hills_veg" tilewidth="8" tileheight="16" tilecount="4" columns="4">
-  <image source="../gfx/tiles/hills_veg.png" width="32" height="16"/>
+ <tileset firstgid="74" name="hills_veg" tilewidth="8" tileheight="16" tilecount="5" columns="5">
+  <image source="../gfx/tiles/hills_veg.png" width="40" height="16"/>
  </tileset>
- <tileset firstgid="78" name="hills_waterf" tilewidth="8" tileheight="16" tilecount="1" columns="1">
+ <tileset firstgid="79" name="hills_waterf" tilewidth="8" tileheight="16" tilecount="1" columns="1">
   <image source="../gfx/tiles/hills_waterf.png" width="8" height="16"/>
  </tileset>
  <layer id="1" name="Tile Layer 1" width="20" height="12">
@@ -74,9 +74,9 @@
    <tile gid="26"/>
    <tile gid="26"/>
    <tile gid="47"/>
-   <tile gid="54"/>
-   <tile gid="55"/>
-   <tile gid="55"/>
+   <tile gid="48"/>
+   <tile gid="49"/>
+   <tile gid="49"/>
    <tile gid="26"/>
    <tile gid="26"/>
    <tile gid="26"/>
@@ -93,10 +93,6 @@
    <tile gid="26"/>
    <tile gid="26"/>
    <tile gid="26"/>
-   <tile gid="47"/>
-   <tile gid="54"/>
-   <tile gid="55"/>
-   <tile gid="55"/>
    <tile gid="26"/>
    <tile gid="26"/>
    <tile gid="26"/>
@@ -113,10 +109,14 @@
    <tile gid="26"/>
    <tile gid="26"/>
    <tile gid="26"/>
-   <tile gid="47"/>
-   <tile gid="54"/>
-   <tile gid="55"/>
-   <tile gid="55"/>
+   <tile gid="26"/>
+   <tile gid="26"/>
+   <tile gid="26"/>
+   <tile gid="26"/>
+   <tile gid="26"/>
+   <tile gid="26"/>
+   <tile gid="46"/>
+   <tile gid="46"/>
    <tile gid="20"/>
    <tile gid="20"/>
    <tile gid="20"/>
@@ -134,9 +134,9 @@
    <tile gid="29"/>
    <tile gid="20"/>
    <tile gid="20"/>
-   <tile gid="54"/>
-   <tile gid="55"/>
-   <tile gid="55"/>
+   <tile gid="20"/>
+   <tile gid="51"/>
+   <tile gid="52"/>
    <tile gid="2"/>
    <tile gid="74"/>
    <tile gid="75"/>
@@ -154,7 +154,7 @@
    <tile gid="21"/>
    <tile gid="1"/>
    <tile gid="3"/>
-   <tile gid="54"/>
+   <tile gid="51"/>
    <tile gid="55"/>
    <tile gid="55"/>
    <tile gid="2"/>
