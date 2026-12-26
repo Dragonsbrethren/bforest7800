@@ -77,7 +77,7 @@
         plot_castle_room_11_lo, plot_castle_room_12_lo, plot_castle_room_13_lo, plot_castle_room_14_lo, plot_castle_room_15_lo,
         plot_castle_room_16_lo, plot_castle_room_17_lo, plot_castle_room_18_lo, plot_castle_room_19_lo, plot_castle_room_20_lo,
         plot_castle_room_21_lo, plot_castle_room_22_lo, plot_castle_room_23_lo, plot_castle_room_24_lo, plot_castle_room_25_lo,
-        <.plot_castle_room_26
+        <.plot_castle_room_26, <.plot_castle_room_27, <.plot_castle_room_28
 end
 
         data castle_map_b5_hi
@@ -87,7 +87,7 @@ end
         plot_castle_room_11_hi, plot_castle_room_12_hi, plot_castle_room_13_hi, plot_castle_room_14_hi, plot_castle_room_15_hi,
         plot_castle_room_16_hi, plot_castle_room_17_hi, plot_castle_room_18_hi, plot_castle_room_19_hi, plot_castle_room_20_hi,
         plot_castle_room_21_hi, plot_castle_room_22_hi, plot_castle_room_23_hi, plot_castle_room_24_hi, plot_castle_room_25_hi,
-        >.plot_castle_room_26
+        >.plot_castle_room_26, >.plot_castle_room_27, >.plot_castle_room_28
 end
 
 castle_room_bank_5
@@ -271,6 +271,7 @@ plot_castle_room_21
         pokechar current_map 13 7 20 12 $10
         return otherbank
 
+plot_castle_room_27
 plot_castle_room_22
         menu_map_room[menu_map_index] = 8
         menu_map_room[menu_map_index_2] = 15
@@ -310,6 +311,7 @@ plot_castle_room_25
         return otherbank
 
 plot_castle_room_26
+plot_castle_room_28
         alt_palette = 2
         menu_map_room[menu_map_index]   = ROOML_D
         menu_map_room[menu_map_index_2] = ROOMR_D

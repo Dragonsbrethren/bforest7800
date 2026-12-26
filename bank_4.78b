@@ -145,7 +145,7 @@ end
         castle_room_11_obj_lo, castle_room_12_obj_lo, castle_room_13_obj_lo, castle_room_14_obj_lo, castle_room_15_obj_lo,
         castle_room_16_obj_lo, castle_room_17_obj_lo, castle_room_18_obj_lo, castle_room_19_obj_lo, castle_room_20_obj_lo,
         castle_room_21_obj_lo, castle_room_22_obj_lo, castle_room_23_obj_lo, castle_room_24_obj_lo, castle_room_25_obj_lo,
-        castle_room_26_obj_lo
+        castle_room_26_obj_lo, castle_room_27_obj_lo, castle_room_28_obj_lo
 end
 
         data castle_obj_hi
@@ -155,7 +155,7 @@ end
         castle_room_11_obj_hi, castle_room_12_obj_hi, castle_room_13_obj_hi, castle_room_14_obj_hi, castle_room_15_obj_hi,
         castle_room_16_obj_hi, castle_room_17_obj_hi, castle_room_18_obj_hi, castle_room_19_obj_hi, castle_room_20_obj_hi,
         castle_room_21_obj_hi, castle_room_22_obj_hi, castle_room_23_obj_hi, castle_room_24_obj_hi, castle_room_25_obj_hi,
-        castle_room_26_obj_hi
+        castle_room_26_obj_hi, castle_room_27_obj_hi, castle_room_28_obj_hi
 end
 
 castle_spawner_ai
@@ -613,11 +613,19 @@ end
         $00
 end
 
+        data castle_room_27_obj
+        $00
+end
+
+        data castle_room_28_obj
+        $00
+end
+
         data castle_rooms
         00, 00, 00, 00, 00, 00, 00,
         24, 25, 26, 00, 00, 00, 00,
-        23, 00, 02, 00, 14, 00, 00,
-        19, 18, 13, 17, 11, 00, 00,
+        23, 00, 02, 00, 14, 28, 00,
+        19, 18, 13, 17, 11, 27, 00,
         21, 22, 12, 00, 06,  7,  8,
         02, 00, 02, 00, 05, 00,  9,
         15, 03, 01, 03, 04, 00, 10

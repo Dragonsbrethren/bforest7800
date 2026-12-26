@@ -1916,8 +1916,12 @@ cc_loop
           cmp #OBJ_NPC_START
           bcc cc_static
           cmp #TYPE_FOREST_NPC
-          bne cc_necro_spawn
+          bne cc_river_npc
           jmp .forest_npc_collide
+cc_river_npc
+          cmp #TYPE_RIVER_NPC
+          bne cc_necro_spawn
+          jmp .river_npc_collide
 cc_necro_spawn
           cmp #TYPE_NECRO_SPAWN+1
           bcc .cc_next

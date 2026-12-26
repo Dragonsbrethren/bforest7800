@@ -37,35 +37,9 @@
         incgraphic gfx/river/octoeye.png 160A 3 3 3 3
         incgraphic gfx/river/blockrock.png 160A 1 2 0 3
 
-        incmapfile tiled/river_room_0.tmx
-        incmapfile tiled/river_room_1.tmx
-        incmapfile tiled/river_room_2.tmx
-        incmapfile tiled/river_room_3.tmx
-        incmapfile tiled/river_room_4.tmx
-        incmapfile tiled/river_room_5.tmx
-        incmapfile tiled/river_room_6.tmx
-        incmapfile tiled/river_room_7.tmx
-        incmapfile tiled/river_room_8.tmx
-        incmapfile tiled/river_room_9.tmx
-        incmapfile tiled/river_room_10.tmx
-        incmapfile tiled/river_room_11.tmx
-        incmapfile tiled/river_room_12.tmx
         incmapfile tiled/river_room_13.tmx
-        incmapfile tiled/river_room_14.tmx
-        incmapfile tiled/river_room_15.tmx
-        incmapfile tiled/river_room_16.tmx
-        incmapfile tiled/river_room_17.tmx
-        incmapfile tiled/river_room_18.tmx
-        incmapfile tiled/river_room_19.tmx
-        incmapfile tiled/river_room_20.tmx
-        incmapfile tiled/river_room_21.tmx
-        incmapfile tiled/river_room_22.tmx
-        incmapfile tiled/river_room_23.tmx
-        incmapfile tiled/river_room_24.tmx
-        incmapfile tiled/river_room_25.tmx
-        incmapfile tiled/river_room_26.tmx
-
         incrmtfile river.rmta
+        incrmtfile river_boss.rmta
 
         const plot_river_room_0_lo = #<.plot_river_room_0
         const plot_river_room_0_hi = #>.plot_river_room_0
@@ -1550,7 +1524,7 @@ obj_river_npc_stats
           lda #255
           sta object_def,x
           sta object_mdef,x
-          lda #2
+          lda #0
           sta object_frame,x
           lda #0
           sta object_pal,x

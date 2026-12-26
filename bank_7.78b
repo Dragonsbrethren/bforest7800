@@ -37,6 +37,7 @@
         incgraphic gfx/river/octoeye.png 160A 3 3 3 3
         incgraphic gfx/river/blockrock.png 160A 1 2 0 3
 
+        incmapfile tiled/river_room_13.tmx
         incmapfile tiled/river_room_0.tmx
         incmapfile tiled/river_room_1.tmx
         incmapfile tiled/river_room_2.tmx
@@ -50,7 +51,6 @@
         incmapfile tiled/river_room_10.tmx
         incmapfile tiled/river_room_11.tmx
         incmapfile tiled/river_room_12.tmx
-        incmapfile tiled/river_room_13.tmx
         incmapfile tiled/river_room_14.tmx
         incmapfile tiled/river_room_15.tmx
         incmapfile tiled/river_room_16.tmx
