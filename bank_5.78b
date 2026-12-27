@@ -157,8 +157,8 @@ plot_castle_room_10
 
 plot_castle_room_11
         no_flash = 1
-        menu_map_room[menu_map_index] = 2
-        menu_map_room[menu_map_index_2] = 11
+        menu_map_room[menu_map_index]   = ROOML_UDL
+        menu_map_room[menu_map_index_2] = ROOMR_UDR
         plotmapfile tiled/castle_room_11.tmx castle_room_11 0 1 20 12
         memcpy map12 castle_room_11 240
         locked_zone = 0

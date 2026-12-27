@@ -589,10 +589,13 @@ end
 end
 
         data castle_room_27_obj
+        TYPE_BARRIER, 76, $10
+        TYPE_DOOR_OPEN, $49, $10
         $00
 end
 
         data castle_room_28_obj
+        TYPE_CASTLE_NPC, 72, $40
         $00
 end
 
@@ -1580,3 +1583,39 @@ cast_darkbolt
           sta lightning_segs
           rts
 end
+
+castle_npc_ai
+        asm
+          lda npc_flags
+          and #%00000010
+          beq castle_npc_return
+          lda #0
+          sta object_type,x
+castle_npc_return
+          rts
+end
+
+obj_castle_npc_stats
+        asm
+          ldx obj_index
+          lda #1
+          sta object_hp,x
+          lda #255
+          sta object_def,x
+          sta object_mdef,x
+          lda #2
+          sta object_frame,x
+          lda #0
+          sta object_pal,x
+          lda #<.plot_bank1_160b
+          sta object_spr_ptr_lo,x
+          lda #>.plot_bank1_160b
+          sta object_spr_ptr_hi,x
+          jmp .obj_next_stats
+end
+
+castle_npc_collide
+        temp1 = Xposition - 4
+        temp2 = Yposition - 8
+        if boxcollision(temp1, temp2, 2, 32, player_Xpos, player_Ypos, 12, 16) then npc_flags{1} = 1
+        goto cc_next

@@ -58,6 +58,7 @@
         <.obj_npc_stats
         <.obj_boss_stats
         <.obj_forest_npc_stats
+        <.obj_castle_npc_stats
         <.obj_river_npc_stats
 end
 
@@ -121,5 +122,6 @@ end
         >.obj_npc_stats
         >.obj_boss_stats
         >.obj_forest_npc_stats
+        >.obj_castle_npc_stats
         >.obj_river_npc_stats
 end
