@@ -1029,7 +1029,8 @@
         const NPC_SPARK_LEFT_MAX = 3
         const NPC_SPARK_RIGHT_MAX = 3
 
-        const FOREST_NPC_ROOM = 14
+        const FOREST_NPC_ROOM   = 14
+        const FOREST_NPC_ROOM_2 = 33
 
         ; FAMILIARS
         const FAMILIAR_OBJ_START = TYPE_F_FAIRY - 1
