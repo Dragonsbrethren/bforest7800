@@ -33,6 +33,7 @@
         incmapfile tiled/forest_room_28.tmx
         incmapfile tiled/forest_room_29.tmx
         incmapfile tiled/forest_room_30.tmx
+        incmapfile tiled/forest_room_31.tmx
 
         const plot_forest_room_0_lo = #<.plot_forest_room_0
         const plot_forest_room_0_hi = #>.plot_forest_room_0
@@ -102,6 +103,8 @@
         const plot_forest_room_32_hi = #>.plot_forest_room_32
         const plot_forest_room_33_lo = #<.plot_forest_room_33
         const plot_forest_room_33_hi = #>.plot_forest_room_33
+        const plot_forest_room_34_lo = #<.plot_forest_room_34
+        const plot_forest_room_34_hi = #>.plot_forest_room_34
 
         data forest_map_b16_lo
         plot_forest_room_0_lo, plot_forest_room_1_lo, plot_forest_room_2_lo, plot_forest_room_3_lo, plot_forest_room_4_lo,
@@ -110,7 +113,7 @@
         plot_forest_room_15_lo, plot_forest_room_16_lo, plot_forest_room_17_lo, plot_forest_room_18_lo, plot_forest_room_19_lo,
         plot_forest_room_20_lo, plot_forest_room_21_lo, plot_forest_room_22_lo, plot_forest_room_23_lo, plot_forest_room_24_lo,
         plot_forest_room_25_lo, plot_forest_room_26_lo, plot_forest_room_27_lo, plot_forest_room_28_lo, plot_forest_room_29_lo,
-        plot_forest_room_30_lo, plot_forest_room_31_lo, plot_forest_room_32_lo, plot_forest_room_33_lo
+        plot_forest_room_30_lo, plot_forest_room_31_lo, plot_forest_room_32_lo, plot_forest_room_33_lo, plot_forest_room_34_lo
 end
 
         data forest_map_b16_hi
@@ -120,7 +123,7 @@ end
         plot_forest_room_15_hi, plot_forest_room_16_hi, plot_forest_room_17_hi, plot_forest_room_18_hi, plot_forest_room_19_hi,
         plot_forest_room_20_hi, plot_forest_room_21_hi, plot_forest_room_22_hi, plot_forest_room_23_hi, plot_forest_room_24_hi,
         plot_forest_room_25_hi, plot_forest_room_26_hi, plot_forest_room_27_hi, plot_forest_room_28_hi, plot_forest_room_29_hi,
-        plot_forest_room_30_hi, plot_forest_room_31_hi, plot_forest_room_32_hi, plot_forest_room_33_hi
+        plot_forest_room_30_hi, plot_forest_room_31_hi, plot_forest_room_32_hi, plot_forest_room_33_hi, plot_forest_room_34_hi
 end
 
 forest_room_bank_16
@@ -283,8 +286,8 @@ plot_forest_room_16
         return otherbank
 
 plot_forest_room_17
-        menu_map_room[menu_map_index] = ROOML_UDL
-        menu_map_room[menu_map_index_2] = ROOMR_UDR
+        menu_map_room[menu_map_index] = ROOML_N
+        menu_map_room[menu_map_index_2] = ROOMR_R
         memcpy map12 forest_room_17 240
         plotmapfile tiled/forest_room_17.tmx map12 0 1 20 12
         return otherbank
@@ -310,6 +313,7 @@ plot_forest_room_19
 plot_forest_room_20
 plot_forest_room_32
 plot_forest_room_33
+plot_forest_room_34
         memcpy map12 forest_room_20 240
         plotmapfile tiled/forest_room_20.tmx map12 0 1 20 12
         asm
@@ -424,9 +428,15 @@ plot_forest_room_29
         return otherbank
 
 plot_forest_room_30
-plot_forest_room_31
         menu_map_room[menu_map_index] = ROOML_L
         menu_map_room[menu_map_index_2] = ROOMR_N
         memcpy map12 forest_room_30 240
         plotmapfile tiled/forest_room_30.tmx map12 0 1 20 12
+        return otherbank
+
+plot_forest_room_31
+        menu_map_room[menu_map_index] = ROOML_DL
+        menu_map_room[menu_map_index_2] = ROOMR_DR
+        memcpy map12 forest_room_31 240
+        plotmapfile tiled/forest_room_31.tmx map12 0 1 20 12
         return otherbank

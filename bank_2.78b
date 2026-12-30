@@ -42,7 +42,7 @@
         forest_room_15_obj_lo, forest_room_16_obj_lo, forest_room_17_obj_lo, forest_room_18_obj_lo, forest_room_19_obj_lo,
         forest_room_20_obj_lo, forest_room_21_obj_lo, forest_room_22_obj_lo, forest_room_23_obj_lo, forest_room_24_obj_lo,
         forest_room_25_obj_lo, forest_room_26_obj_lo, forest_room_27_obj_lo, forest_room_28_obj_lo, forest_room_29_obj_lo,
-        forest_room_30_obj_lo, forest_room_31_obj_lo, forest_room_32_obj_lo, forest_room_33_obj_lo
+        forest_room_30_obj_lo, forest_room_31_obj_lo, forest_room_32_obj_lo, forest_room_33_obj_lo, forest_room_34_obj_lo
 end
 
         data forest_obj_hi
@@ -52,7 +52,7 @@ end
         forest_room_15_obj_hi, forest_room_16_obj_hi, forest_room_17_obj_hi, forest_room_18_obj_hi, forest_room_19_obj_hi,
         forest_room_20_obj_hi, forest_room_21_obj_hi, forest_room_22_obj_hi, forest_room_23_obj_hi, forest_room_24_obj_hi,
         forest_room_25_obj_hi, forest_room_26_obj_hi, forest_room_27_obj_hi, forest_room_28_obj_hi, forest_room_29_obj_hi
-        forest_room_30_obj_hi, forest_room_31_obj_hi, forest_room_32_obj_hi, forest_room_33_obj_hi
+        forest_room_30_obj_hi, forest_room_31_obj_hi, forest_room_32_obj_hi, forest_room_33_obj_hi, forest_room_34_obj_hi
 end
 
 load_forest
@@ -530,6 +530,9 @@ end
         $00
 end
         data forest_room_31_obj
+        TYPE_TORCH, 15*8, $60, TYPE_TORCH, 12*8, $A0
+        TYPE_TORCH, 5*8, $70
+        TYPE_DOOR, (16*8)+1, $50
         $00
 end
         data forest_room_32_obj
@@ -543,14 +546,19 @@ end
         TYPE_TORCH, 8*8, $A0, TYPE_TORCH, 11*8, $A0
         $00
 end
+        data forest_room_34_obj
+        TYPE_FOREST_NPC, 6*8, $50
+        TYPE_TORCH, 5*8, $A0, TYPE_TORCH, 13*8, $A0
+        $00
+end
 
         data forest_rooms
         00, 00, 25, 26,  8, 00, 00,
         00, 11, 12, 03, 06, 29, 29,
         29,  9, 11, 07, 02, 12, 00,
         24, 10, 01, 04, 05, 31, 31,
-        00, 00, 17, 15, 18, 30, 00,
-        00, 28, 16, 13, 14, 00, 00,
+        00, 17, 31, 15, 18, 30, 00,
+        00, 28, 16, 13, 14, 00, 34,
         21, 22, 20, 19, 23, 32, 33
 end
 
@@ -1547,11 +1555,42 @@ forest_npc_return
           rts
 
 forest_npc_inverse_flag
+          lda room_index
+forest_npc_item
+          cmp #F_FOREST_ITEM_I
+          bne forest_npc_armor
+          lda npc_flags
+          and #%00100000
+          bne forest_npc_return
+
+forest_npc_armor
+          cmp #F_FOREST_ARMOR_I
+          bne forest_npc_weapon
+          lda npc_flags
+          and #%00001000
+          bne forest_npc_return
+
+forest_npc_weapon
+          cmp #F_FOREST_WEAPON_I
+          bne forest_npc_inn
+          lda npc_flags
+          and #%01000000
+          bne forest_npc_return
+
+forest_npc_inn
+          cmp #F_FOREST_INN_I
+          bne forest_npc_witch
+          lda #2
+          sta object_frame,x
           lda npc_flags
           and #%00000001
           bne forest_npc_return
+
+forest_npc_witch
+          lda #0
+          sta object_frame,x
           lda npc_flags
-          and #%00100000
+          and #%00010000
           bne forest_npc_return
           lda #0
           sta object_type,x
@@ -1566,6 +1605,8 @@ obj_forest_npc_stats
           lda #255
           sta object_def,x
           sta object_mdef,x
+          lda #1
+          sta object_frame,x
           lda #0
           sta object_pal,x
           lda #<.plot_bank1_160b
