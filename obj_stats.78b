@@ -60,6 +60,8 @@
         <.obj_forest_npc_stats
         <.obj_castle_npc_stats
         <.obj_river_npc_stats
+        <.obj_hills_npc_stats
+        <.obj_caves_npc_stats
 end
 
         data object_stats_hi
@@ -124,4 +126,6 @@ end
         >.obj_forest_npc_stats
         >.obj_castle_npc_stats
         >.obj_river_npc_stats
+        >.obj_hills_npc_stats
+        >.obj_caves_npc_stats
 end

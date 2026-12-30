@@ -181,6 +181,20 @@
             "width": 160,
             "x": 160,
             "y": -528
+        },
+        {
+            "fileName": "castle_room_27.tmx",
+            "height": 192,
+            "width": 160,
+            "x": 640,
+            "y": -352
+        },
+        {
+            "fileName": "castle_room_28.tmx",
+            "height": 176,
+            "width": 160,
+            "x": 640,
+            "y": -528
         }
     ],
     "onlyShowAdjacentMaps": false,

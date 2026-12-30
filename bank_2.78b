@@ -432,6 +432,7 @@ end
 end
 
         data forest_room_20_obj
+        TYPE_FOREST_NPC, 6*8, $50
         TYPE_SHIELD1, 12*8, $58
         TYPE_TORCH, 10*8, $40, TYPE_TORCH, 14*8, $40
         TYPE_TORCH, 5*8, $A0, TYPE_TORCH, 14*8, $A0
@@ -452,6 +453,7 @@ end
         data forest_room_23_obj
         TYPE_FIREBAT, 72, $E0
         TYPE_FOREST_BOSS, 76, $68
+        TYPE_FOREST_NPC, (9*8)+2, $60
         TYPE_TORCH, 4*8, $40, TYPE_TORCH, 15*8, $40
         $00
 end
@@ -501,10 +503,12 @@ end
         $00
 end
         data forest_room_32_obj
+        TYPE_FOREST_NPC, 6*8, $50
         TYPE_TORCH, 5*8, $A0, TYPE_TORCH, 13*8, $A0
         $00
 end
         data forest_room_33_obj
+        TYPE_FOREST_NPC, 6*8, $50
         TYPE_POTION, 12*8, $50
         TYPE_TORCH, 8*8, $A0, TYPE_TORCH, 11*8, $A0
         $00

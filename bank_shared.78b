@@ -1905,7 +1905,9 @@ check_collisions
 cc_loop
           stx index
           lda object_type,x
-          beq .cc_next
+          bne cc_loop_nonzero
+          jmp .cc_next
+cc_loop_nonzero
           cmp #TYPE_F_FAIRY
           beq .cc_next
           lda object_Xpos,x
@@ -1924,8 +1926,16 @@ cc_castle_npc
           jmp .castle_npc_collide
 cc_river_npc
           cmp #TYPE_RIVER_NPC
-          bne cc_necro_spawn
+          bne cc_hills_npc
           jmp .river_npc_collide
+cc_hills_npc
+          cmp #TYPE_HILLS_NPC
+          bne cc_caves_npc
+          jmp .hills_npc_collide
+cc_caves_npc
+          cmp #TYPE_CAVES_NPC
+          bne cc_necro_spawn
+          jmp .caves_npc_collide
 cc_necro_spawn
           cmp #TYPE_NECRO_SPAWN+1
           bcc .cc_next
@@ -1968,7 +1978,8 @@ cc_next
         asm
           ldx index
           dex
-          bne cc_loop
+          beq .cc_return
+          jmp cc_loop
 end
 cc_return
         return thisbank

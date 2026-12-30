@@ -60,6 +60,8 @@
         <.forest_npc_ai
         <.castle_npc_ai
         <.river_npc_ai
+        <.hills_npc_ai
+        <.caves_npc_ai
         0
         <.castle_spawner_ai
 end
@@ -126,6 +128,8 @@ end
         >.forest_npc_ai
         >.castle_npc_ai
         >.river_npc_ai
+        >.hills_npc_ai
+        >.caves_npc_ai
         0
         >.castle_spawner_ai
 end

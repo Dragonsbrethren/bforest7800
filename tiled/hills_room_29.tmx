@@ -108,8 +108,8 @@
    <tile gid="27"/>
    <tile gid="1"/>
    <tile gid="2"/>
-   <tile gid="2"/>
-   <tile gid="2"/>
+   <tile gid="74"/>
+   <tile gid="76"/>
    <tile gid="2"/>
    <tile gid="2"/>
    <tile gid="3"/>
@@ -166,7 +166,7 @@
    <tile gid="20"/>
    <tile gid="21"/>
    <tile gid="1"/>
-   <tile gid="2"/>
+   <tile gid="74"/>
    <tile gid="70"/>
    <tile gid="67"/>
    <tile gid="67"/>
@@ -186,8 +186,8 @@
    <tile gid="2"/>
    <tile gid="17"/>
    <tile gid="2"/>
-   <tile gid="2"/>
-   <tile gid="2"/>
+   <tile gid="77"/>
+   <tile gid="76"/>
    <tile gid="2"/>
    <tile gid="2"/>
    <tile gid="2"/>

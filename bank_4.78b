@@ -589,6 +589,10 @@ end
 end
 
         data castle_room_27_obj
+        TYPE_SKELETON, 7*8, $40, TYPE_SKELETON, 13*8, $50
+        TYPE_SKELETON, 12*8, $80
+        TYPE_TORCH, 7*8, $20, TYPE_TORCH, 12*8, $20
+        TYPE_BLOOD, 10*8, $A0
         TYPE_BARRIER, 76, $10
         TYPE_DOOR_OPEN, $49, $10
         $00
@@ -596,6 +600,7 @@ end
 
         data castle_room_28_obj
         TYPE_CASTLE_NPC, 72, $40
+        TYPE_TORCH, 7*8, $60, TYPE_TORCH, 12*8, $60
         $00
 end
 

@@ -202,6 +202,20 @@
             "width": 160,
             "x": 320,
             "y": -960
+        },
+        {
+            "fileName": "hills_room_28.tmx",
+            "height": 192,
+            "width": 160,
+            "x": 640,
+            "y": 0
+        },
+        {
+            "fileName": "hills_room_29.tmx",
+            "height": 192,
+            "width": 160,
+            "x": 640,
+            "y": -192
         }
     ],
     "onlyShowAdjacentMaps": false,
