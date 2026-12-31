@@ -112,10 +112,10 @@ title_flash
         goto main
 
 title_continue
-        if pw_index0 then pw_index = 24 : goto title_no_clear
+        if pw_index0 then pw_index = 32 : goto title_no_clear
         pw_index = 0
         ; password starts as all dashes
-        for index = 0 to 23
+        for index = 0 to 31
         pw_index0[index] = 82
         next
         gosub load_hsc bank11

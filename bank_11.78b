@@ -10,7 +10,10 @@
         inline 7800vox.asm
 
 load_hsc
-        loadmemory pw_index0-pw_index
+        gamedifficulty = 0
+        loadmemory pw_index0-pw_index24
+        gamedifficulty = 1
+        loadmemory pw_index24-pw_index
         return otherbank
 
 encode_password
@@ -61,6 +64,29 @@ encode_password
         sta pw_keys
         lda player_spell
         sta pw_spell
+        lda npc_flags
+        and #%00011111
+        sta pw_npc_flags
+        ; bits 5 and 6 need to be stored in bit 0 and 1 of extra variable
+        lda npc_flags
+        and #%01100000
+        lsr
+        lsr
+        lsr
+        lsr
+        lsr
+        sta temp1
+        lda npc_dead
+        and #%00011111
+        sta pw_npc_dead
+        ; bits 5 and 6 need to be stored in bit 2 and 3 of extra variable
+        lda npc_dead
+        and #%01100000
+        lsr
+        lsr
+        lsr
+        ora temp1
+        sta pw_npc_extra
         jsr .calculate_pw_checksum
         sta pw_checksum
 
@@ -72,11 +98,14 @@ encode_font_offset_loop
         adc #PW_0
         sta pw_index0,x
         inx
-        cpx #24
+        cpx #32
         bne encode_font_offset_loop
         stx pw_index
 end
-        savememory pw_index0-pw_index
+        gamedifficulty = 0
+        savememory pw_index0-pw_index24
+        gamedifficulty = 1
+        savememory pw_index24-pw_index
         return
 
 decode_password
@@ -88,7 +117,7 @@ decode_font_offset
         sbc #PW_0
         sta pw_index0,x
         inx
-        cpx #24
+        cpx #32
         bne decode_font_offset
 
         jsr .calculate_pw_checksum
@@ -149,6 +178,23 @@ write_to_gamestate
         sta m_key_bits
         lda pw_spell
         sta player_spell
+        lda pw_npc_extra
+        and #%00000011
+        ; put bit 0 and 1 into bit 5 and 6
+        asl
+        asl
+        asl
+        asl
+        asl
+        ora pw_npc_flags
+        sta npc_flags
+        lda pw_npc_extra
+        and #%00001100
+        asl
+        asl
+        asl
+        ora pw_npc_dead
+        sta npc_dead
         lda #1
         sta pw_success
         rts
@@ -180,13 +226,16 @@ calculate_pw_checksum
         adc pw_maps
         adc pw_keys
         adc pw_spell
+        adc pw_npc_flags
+        adc pw_npc_dead
+        adc pw_npc_extra
         and #$1F
         rts
 end
 
 password_to_buffer
         asm
-        ldx #23
+        ldx #31
 pw_buffer_loop
         lda pw_index0,x
         sta pw_buffer,x
@@ -197,7 +246,7 @@ end
 
 buffer_to_password
         asm
-        ldx #23
+        ldx #31
 buffer_pw_loop
         lda pw_buffer,x
         sta pw_index0,x
@@ -271,7 +320,7 @@ plot_password_menu
         gosub password_to_buffer
         gosub plot_menu_border
         menu_change = 0
-        if pw_index >= 24 then menu_selection = 39 else menu_selection = 0
+        if pw_index >= 32 then menu_selection = 39 else menu_selection = 0
         menu_max = 40
         menu_columns = 13
         plotchars 'Enter Password' 0 52 2 singlewide
@@ -326,8 +375,8 @@ encode_sel_to_pw
         if menu_selection = 10 then pw_backspace                        ; Erase
         if menu_selection = 39 then gosub decode_password : goto main   ; Confirm
         if menu_selection = 40 then menu_selection = 0 : menu_change = 1 : goto exit_pw_menu
-        ; don't allow entering the 24th character since it corrupts pw_index
-        if pw_index >= 24 then goto password_menu_dirs_done
+        ; don't allow entering the 32nd character since it corrupts pw_index
+        if pw_index >= 32 then goto password_menu_dirs_done
         pw_index0[pw_index] = menu_selection + temp1
         pw_index = pw_index + 1
         goto password_menu_dirs_done
@@ -339,19 +388,19 @@ exit_pw_menu
 pw_backspace
         pw_error = 0
         menu_debounce = 1
-        if pw_index >= 24 then pw_index = 24
+        if pw_index >= 32 then pw_index = 32
         pw_index--
         ; replace with dash character
         pw_index0[pw_index] = 82
-        if pw_index > 23 then pw_index = 0
+        if pw_index > 31 then pw_index = 0
         if pw_index0[0] = 82 then pw_index = 0
         goto main
 
 plot_password
-        plotchars pw_index0 0 52 3 6 singlewide
-        plotchars pw_index6 0 84 3 6 singlewide
-        plotchars pw_index12 0 52 4 6 singlewide
-        plotchars pw_index18 0 84 4 6 singlewide
+        plotchars pw_index0 0 46 3 8 singlewide
+        plotchars pw_index8 0 86 3 8 singlewide
+        plotchars pw_index16 0 46 4 8 singlewide
+        plotchars pw_index24 0 86 4 8 singlewide
         return thisbank
 
 plot_magic_menu
@@ -600,7 +649,7 @@ copy_menu_map_done
         ROOML_B  , ROOMR_B  , ROOML_D  , ROOMR_DR , ROOML_UL , ROOMR_UR , ROOML_UDL, ROOMR_UDR, ROOML_UDL, ROOMR_UDR, ROOML_B  , ROOMR_B  , ROOML_B  , ROOMR_B
         ROOML_D  , ROOMR_D  , ROOML_UD , ROOMR_UD , ROOML_D  , ROOMR_DR , ROOML_UDL, ROOMR_UDR, ROOML_UDL, ROOMR_UD , ROOML_B  , ROOMR_B  , ROOML_B  , ROOMR_B
         ROOML_U  , ROOMR_UR , ROOML_UL , ROOMR_UR , ROOML_UL , ROOMR_UR , ROOML_UDL, ROOMR_UDR, ROOML_UDL, ROOMR_UDR, ROOML_B  , ROOMR_B  , ROOML_B  , ROOMR_B
-        ROOML_B  , ROOMR_B  , ROOML_B  , ROOMR_B  , ROOML_D  , ROOMR_DR , ROOML_UDL, ROOMR_UDR, ROOML_UDL, ROOMR_UD , ROOML_B  , ROOMR_B  , ROOML_B  , ROOMR_B
+        ROOML_B  , ROOMR_B  , ROOML_N  , ROOMR_R  , ROOML_DL , ROOMR_DR , ROOML_UDL, ROOMR_UDR, ROOML_UDL, ROOMR_UDR, ROOML_L  , ROOMR_N  , ROOML_B  , ROOMR_B
         ROOML_B  , ROOMR_B  , ROOML_N  , ROOMR_R  , ROOML_UL , ROOMR_UR , ROOML_UDL, ROOMR_UDR, ROOML_UL , ROOMR_U  , ROOML_B  , ROOMR_B  , ROOML_B  , ROOMR_B
         ROOML_B  , ROOMR_B  , ROOML_B  , ROOMR_B  , ROOML_B  , ROOMR_B  , ROOML_U  , ROOMR_U  , ROOML_B  , ROOMR_B  , ROOML_B  , ROOMR_B  , ROOML_B  , ROOMR_B 
 end
@@ -608,8 +657,8 @@ end
         data castle_menu_map
         ROOML_B  , ROOMR_B  , ROOML_B  , ROOMR_B  , ROOML_B  , ROOMR_B  , ROOML_B  , ROOMR_B  , ROOML_B  , ROOMR_B  , ROOML_B  , ROOMR_B  , ROOML_B  , ROOMR_B
         ROOML_D  , ROOMR_DR , ROOML_L  , ROOMR_N  , ROOML_D  , ROOMR_D  , ROOML_B  , ROOMR_B  , ROOML_B  , ROOMR_B  , ROOML_B  , ROOMR_B  , ROOML_B  , ROOMR_B
-        ROOML_UD , ROOMR_UD , ROOML_B  , ROOMR_B  , ROOML_UD , ROOMR_UD , ROOML_B  , ROOMR_B  , ROOML_D  , ROOMR_D  , ROOML_B  , ROOMR_B  , ROOML_B  , ROOMR_B
-        ROOML_UD , ROOMR_UDR, ROOML_DL , ROOMR_DR , ROOML_UDL, ROOMR_UDR, ROOML_L  , ROOMR_R  , ROOML_UDL, ROOMR_UD , ROOML_B  , ROOMR_B  , ROOML_B  , ROOMR_B
+        ROOML_UD , ROOMR_UD , ROOML_B  , ROOMR_B  , ROOML_UD , ROOMR_UD , ROOML_B  , ROOMR_B  , ROOML_D  , ROOMR_D  , ROOML_D  , ROOMR_D  , ROOML_B  , ROOMR_B
+        ROOML_UD , ROOMR_UDR, ROOML_DL , ROOMR_DR , ROOML_UDL, ROOMR_UDR, ROOML_L  , ROOMR_R  , ROOML_UDL, ROOMR_UDR, ROOML_UL , ROOMR_U  , ROOML_B  , ROOMR_B
         ROOML_UD , ROOMR_UD , ROOML_B  , ROOMR_B  , ROOML_UD , ROOMR_UD , ROOML_B  , ROOMR_B  , ROOML_UD , ROOMR_UDR, ROOML_L  , ROOMR_R  , ROOML_DL , ROOMR_D
         ROOML_UD , ROOMR_UD , ROOML_B  , ROOMR_B  , ROOML_UD , ROOMR_UD , ROOML_B  , ROOMR_B  , ROOML_UD , ROOMR_UD , ROOML_B  , ROOMR_B  , ROOML_UD , ROOMR_UD
         ROOML_U  , ROOMR_UR , ROOML_L  , ROOMR_R  , ROOML_UL , ROOMR_UR , ROOML_L  , ROOMR_R  , ROOML_UL , ROOMR_U  , ROOML_B  , ROOMR_B  , ROOML_UD , ROOMR_UD
@@ -626,12 +675,12 @@ end
 end
 
         data hills_menu_map
-        ROOML_B  , ROOMR_B  , ROOML_B  , ROOMR_B  , ROOML_B  , ROOMR_B  , ROOML_B  , ROOMR_B  , ROOML_B  , ROOMR_B  , ROOML_B  , ROOMR_B  , ROOML_B  , ROOMR_B
+        ROOML_B  , ROOMR_B  , ROOML_B  , ROOMR_B  , ROOML_B  , ROOMR_B  , ROOML_B  , ROOMR_B  , ROOML_UD , ROOMR_UD , ROOML_B  , ROOMR_B  , ROOML_B  , ROOMR_B
         ROOML_B  , ROOMR_B  , ROOML_D  , ROOMR_DR , ROOML_L  , ROOMR_R  , ROOML_L  , ROOMR_R  , ROOML_UL , ROOMR_U  , ROOML_B  , ROOMR_B  , ROOML_B  , ROOMR_B
         ROOML_B  , ROOMR_B  , ROOML_UD , ROOMR_UDR, ROOML_DL , ROOMR_DR , ROOML_L  , ROOMR_R  , ROOML_DL , ROOMR_DR , ROOML_DL , ROOMR_D  , ROOML_B  , ROOMR_B
         ROOML_D  , ROOMR_DR , ROOML_UDL, ROOMR_UDR, ROOML_UL , ROOMR_U  , ROOML_D  , ROOMR_DR , ROOML_UDL, ROOMR_UDR, ROOML_UDL, ROOMR_UD , ROOML_B  , ROOMR_B
-        ROOML_UD , ROOMR_UDR, ROOML_UDL, ROOMR_UDR, ROOML_L  , ROOMR_R  , ROOML_UDL , ROOMR_UDR, ROOML_UDL, ROOMR_UDR, ROOML_UDL, ROOMR_UD , ROOML_B  , ROOMR_B
-        ROOML_U  , ROOMR_UR , ROOML_UL , ROOMR_UR , ROOML_DL , ROOMR_DR , ROOML_UL , ROOMR_UR , ROOML_UL , ROOMR_UR , ROOML_UL , ROOMR_U  , ROOML_B  , ROOMR_B
+        ROOML_UD , ROOMR_UDR, ROOML_UDL, ROOMR_UDR, ROOML_L  , ROOMR_R  , ROOML_UDL, ROOMR_UDR, ROOML_UDL, ROOMR_UDR, ROOML_UDL, ROOMR_UDR, ROOML_DL , ROOMR_D
+        ROOML_U  , ROOMR_UR , ROOML_UL , ROOMR_UR , ROOML_DL , ROOMR_DR , ROOML_UL , ROOMR_UR , ROOML_UL , ROOMR_UR , ROOML_UL , ROOMR_UR , ROOML_UL , ROOMR_U
         ROOML_B  , ROOMR_B  , ROOML_B  , ROOMR_B  , ROOML_B  , ROOMR_B  , ROOML_B  , ROOMR_B  , ROOML_B  , ROOMR_B  , ROOML_B  , ROOMR_B  , ROOML_B  , ROOMR_B 
 end
 

@@ -401,6 +401,7 @@
         dim pw_index6  = pw_inventory_1
         autodim byte pw_inventory_1
         autodim byte pw_inventory_2
+        dim pw_index8 = pw_spells_1
         autodim byte pw_spells_1
         autodim byte pw_spells_2
         autodim byte pw_swords_1
@@ -410,6 +411,7 @@
         autodim byte pw_shields_2
         autodim byte pw_armor_1
         autodim byte pw_armor_2
+        dim pw_index16 = pw_charms_1
         autodim byte pw_charms_1
         autodim byte pw_charms_2
         dim pw_index18 = pw_relics_1
@@ -419,6 +421,11 @@
         autodim byte pw_keys
         autodim byte pw_spell
         autodim byte pw_checksum
+        dim pw_index24 = pw_npc_flags
+        autodim byte pw_npc_flags
+        autodim byte pw_npc_dead
+        autodim byte pw_npc_extra
+        autodim byte pw_item_qty 6
         autodim byte pw_index
         autodim byte pw_buffer 32
         autodim byte pw_error
