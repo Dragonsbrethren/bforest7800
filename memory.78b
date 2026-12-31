@@ -425,7 +425,7 @@
         autodim byte pw_npc_flags
         autodim byte pw_npc_dead
         autodim byte pw_npc_extra
-        autodim byte pw_item_qty 6
+        autodim byte pw_item_qty 5
         autodim byte pw_index
         autodim byte pw_buffer 32
         autodim byte pw_error

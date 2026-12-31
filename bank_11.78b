@@ -85,8 +85,44 @@ encode_password
         lsr
         lsr
         lsr
+        ; combine with NPC rescued flags stored in temp1
         ora temp1
         sta pw_npc_extra
+        lda m_item_qty+2
+        asl
+        asl
+        asl
+        asl
+        ora m_item_qty+1
+        sta pw_item_qty
+        lda m_item_qty+4
+        asl
+        asl
+        asl
+        asl
+        ora m_item_qty+3
+        sta pw_item_qty+1
+        lda m_item_qty+6
+        asl
+        asl
+        asl
+        asl
+        ora m_item_qty+5
+        sta pw_item_qty+2
+        lda m_item_qty+8
+        asl
+        asl
+        asl
+        asl
+        ora m_item_qty+7
+        sta pw_item_qty+3
+        lda m_item_qty+10
+        asl
+        asl
+        asl
+        asl
+        ora m_item_qty+9
+        sta pw_item_qty+4
         jsr .calculate_pw_checksum
         sta pw_checksum
 
@@ -195,6 +231,66 @@ write_to_gamestate
         asl
         ora pw_npc_dead
         sta npc_dead
+        lda pw_item_qty
+        ; mask out lower nibble
+        and #%00001111
+        sta m_item_qty+1
+        lda pw_item_qty
+        ; mask out upper nibble
+        and #%11110000
+        lsr
+        lsr
+        lsr
+        lsr
+        sta m_item_qty+2
+        lda pw_item_qty+1
+        ; mask out lower nibble
+        and #%00001111
+        sta m_item_qty+3
+        lda pw_item_qty+1
+        ; mask out upper nibble
+        and #%11110000
+        lsr
+        lsr
+        lsr
+        lsr
+        sta m_item_qty+4
+        lda pw_item_qty+2
+        ; mask out lower nibble
+        and #%00001111
+        sta m_item_qty+5
+        lda pw_item_qty+2
+        ; mask out upper nibble
+        and #%11110000
+        lsr
+        lsr
+        lsr
+        lsr
+        sta m_item_qty+6
+        lda pw_item_qty+3
+        ; mask out lower nibble
+        and #%00001111
+        sta m_item_qty+7
+        lda pw_item_qty+3
+        ; mask out upper nibble
+        and #%11110000
+        lsr
+        lsr
+        lsr
+        lsr
+        sta m_item_qty+8
+        lda pw_item_qty+4
+        ; mask out lower nibble
+        and #%00001111
+        sta m_item_qty+9
+        lda pw_item_qty+4
+        ; mask out upper nibble
+        and #%11110000
+        lsr
+        lsr
+        lsr
+        lsr
+        sta m_item_qty+10
         lda #1
         sta pw_success
         rts
