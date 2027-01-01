@@ -219,12 +219,10 @@
         autodim byte frame
         autodim byte flags
         autodim byte obj_index
-        autodim byte boss_index
         autodim byte drop_index
         autodim byte no_empty_slot
         autodim byte torch_reblock
         autodim byte spawn_index
-        autodim byte frame_index
         autodim byte plot_index
         autodim byte item_spawned
         autodim byte item_sub
@@ -403,6 +401,7 @@
         autodim byte pw_inventory_2
         dim pw_index8 = pw_spells_1
         autodim byte pw_spells_1
+        dim pw_index9 = pw_spells_2
         autodim byte pw_spells_2
         autodim byte pw_swords_1
         autodim byte pw_swords_2
@@ -423,11 +422,15 @@
         autodim byte pw_checksum
         dim pw_index24 = pw_npc_flags
         autodim byte pw_npc_flags
+        dim pw_index25 = pw_npc_dead
         autodim byte pw_npc_dead
         autodim byte pw_npc_extra
-        autodim byte pw_item_qty 5
+        dim pw_index27 = pw_item_qty
+        dim pw_index30 = pw_item_qty+3
+        autodim byte pw_item_qty 9
+        autodim byte pw_hsc
         autodim byte pw_index
-        autodim byte pw_buffer 32
+        autodim byte pw_buffer 36
         autodim byte pw_error
         autodim byte pw_success
         autodim byte fade_count

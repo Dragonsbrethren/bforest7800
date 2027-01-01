@@ -56,7 +56,6 @@ end
         menu_change = 1
         gosub disable_double_wide_mode
         bg_color = $10
-        gosub clear_palettes
         goto main
 
 menu_handler

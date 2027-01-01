@@ -41,7 +41,7 @@ end
         plotmapfile tiled/title_blackforest.tmx title_blackforest 0 0 40 10
         alphachars '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz @-'
         characterset font
-        plotchars '@2024-2026 CHRIS WIESE' 0 36 12
+        plotchars '@2024-2027 CHRIS WIESE' 0 36 12
         savescreen
 
 title_handler
@@ -101,7 +101,7 @@ title_demo_menu
         goto main
 
 title_flash
-        if demo_num <> 2 && demo_num <> 4 then plotchars 'BETA  12-31-2026' 0 48 10
+        if demo_num <> 2 && demo_num <> 4 then plotchars 'BETA  01-01-2027' 0 48 10
 ;       if demo_num <> 2 && demo_num <> 4 then plotchars 'PORTLAND RETRO GAMING EXPO' 0 8 10
 ;       if demo_num <> 2 && demo_num <> 4 then plotchars '2026 DEMO' 0 116 10
         ; Whether the player pushes 1 or 2 determine's the game's default action button
@@ -112,13 +112,14 @@ title_flash
         goto main
 
 title_continue
-        if pw_index0 then pw_index = 32 : goto title_no_clear
+        if pw_index0 then pw_index = PW_CHARS : goto title_no_clear
+        gosub load_hsc bank11
+        if pw_hsc = 55 then title_no_clear
         pw_index = 0
         ; password starts as all dashes
-        for index = 0 to 31
+        for index = 0 to PW_CHARS-1
         pw_index0[index] = 82
         next
-        gosub load_hsc bank11
 title_no_clear
         menu = MENU_PASSWORD
         asm

@@ -10,10 +10,11 @@
         inline 7800vox.asm
 
 load_hsc
-        gamedifficulty = 0
+        gamedifficulty = 2
         loadmemory pw_index0-pw_index24
-        gamedifficulty = 1
-        loadmemory pw_index24-pw_index
+        gamedifficulty = 3
+        loadmemory pw_index25-pw_hsc
+        gamedifficulty = 0
         return otherbank
 
 encode_password
@@ -88,41 +89,51 @@ encode_password
         ; combine with NPC rescued flags stored in temp1
         ora temp1
         sta pw_npc_extra
-        lda m_item_qty+2
-        asl
-        asl
-        asl
-        asl
-        ora m_item_qty+1
+        lda m_item_qty+1
         sta pw_item_qty
-        lda m_item_qty+4
-        asl
-        asl
-        asl
-        asl
-        ora m_item_qty+3
+        lda m_item_qty+2
         sta pw_item_qty+1
-        lda m_item_qty+6
-        asl
-        asl
-        asl
-        asl
-        ora m_item_qty+5
+        lda m_item_qty+3
         sta pw_item_qty+2
-        lda m_item_qty+8
-        asl
-        asl
-        asl
-        asl
-        ora m_item_qty+7
+        lda m_item_qty+4
         sta pw_item_qty+3
-        lda m_item_qty+10
-        asl
-        asl
-        asl
-        asl
-        ora m_item_qty+9
+        lda m_item_qty+5
         sta pw_item_qty+4
+        lda m_item_qty+6
+        sta pw_item_qty+5
+        lda m_item_qty+7
+        sta pw_item_qty+6
+        lda m_item_qty+8
+        sta pw_item_qty+7
+        lda m_item_qty+9
+        sta pw_item_qty+8
+        lda m_item_qty+10
+        ; tack this item's bits onto the other variables
+        and #%00000001
+        asl
+        asl
+        asl
+        asl
+        ora pw_item_qty
+        sta pw_item_qty
+        lda m_item_qty+10
+        and #%00000010
+        asl
+        asl
+        asl
+        ora pw_item_qty+1
+        sta pw_item_qty+1
+        lda m_item_qty+10
+        and #%00000100
+        asl
+        asl
+        ora pw_item_qty+2
+        sta pw_item_qty+2
+        lda pw_item_qty+10
+        and #%00001000
+        asl
+        ora pw_item_qty+3
+        sta pw_item_qty+3
         jsr .calculate_pw_checksum
         sta pw_checksum
 
@@ -134,14 +145,16 @@ encode_font_offset_loop
         adc #PW_0
         sta pw_index0,x
         inx
-        cpx #32
+        cpx #PW_CHARS
         bne encode_font_offset_loop
         stx pw_index
 end
-        gamedifficulty = 0
+        pw_hsc = 55
+        gamedifficulty = 2
         savememory pw_index0-pw_index24
-        gamedifficulty = 1
-        savememory pw_index24-pw_index
+        gamedifficulty = 3
+        savememory pw_index25-pw_hsc
+        gamedifficulty = 0
         return
 
 decode_password
@@ -153,7 +166,7 @@ decode_font_offset
         sbc #PW_0
         sta pw_index0,x
         inx
-        cpx #32
+        cpx #PW_CHARS
         bne decode_font_offset
 
         jsr .calculate_pw_checksum
@@ -232,64 +245,49 @@ write_to_gamestate
         ora pw_npc_dead
         sta npc_dead
         lda pw_item_qty
-        ; mask out lower nibble
         and #%00001111
         sta m_item_qty+1
-        lda pw_item_qty
-        ; mask out upper nibble
-        and #%11110000
-        lsr
-        lsr
-        lsr
-        lsr
-        sta m_item_qty+2
         lda pw_item_qty+1
-        ; mask out lower nibble
+        and #%00001111
+        sta m_item_qty+2
+        lda pw_item_qty+2
         and #%00001111
         sta m_item_qty+3
-        lda pw_item_qty+1
-        ; mask out upper nibble
-        and #%11110000
-        lsr
-        lsr
-        lsr
-        lsr
+        lda pw_item_qty+3
+        and #%00001111
         sta m_item_qty+4
-        lda pw_item_qty+2
-        ; mask out lower nibble
-        and #%00001111
+        lda pw_item_qty+4
         sta m_item_qty+5
-        lda pw_item_qty+2
-        ; mask out upper nibble
-        and #%11110000
-        lsr
-        lsr
-        lsr
-        lsr
+        lda pw_item_qty+5
         sta m_item_qty+6
-        lda pw_item_qty+3
-        ; mask out lower nibble
-        and #%00001111
+        lda pw_item_qty+6
         sta m_item_qty+7
-        lda pw_item_qty+3
-        ; mask out upper nibble
-        and #%11110000
-        lsr
-        lsr
-        lsr
-        lsr
+        lda pw_item_qty+7
         sta m_item_qty+8
-        lda pw_item_qty+4
-        ; mask out lower nibble
-        and #%00001111
+        lda pw_item_qty+8
         sta m_item_qty+9
-        lda pw_item_qty+4
-        ; mask out upper nibble
-        and #%11110000
+        lda pw_item_qty
+        and #%00010000
         lsr
         lsr
         lsr
         lsr
+        sta temp1
+        lda pw_item_qty+1
+        and #%00010000
+        lsr
+        lsr
+        lsr
+        ora temp1
+        sta temp1
+        lda pw_item_qty+2
+        lsr
+        lsr
+        ora temp1
+        sta temp1
+        lda pw_item_qty+3
+        lsr
+        ora temp1
         sta m_item_qty+10
         lda #1
         sta pw_success
@@ -331,7 +329,7 @@ end
 
 password_to_buffer
         asm
-        ldx #31
+        ldx #PW_CHARS-1
 pw_buffer_loop
         lda pw_index0,x
         sta pw_buffer,x
@@ -342,7 +340,7 @@ end
 
 buffer_to_password
         asm
-        ldx #31
+        ldx #PW_CHARS-1
 buffer_pw_loop
         lda pw_buffer,x
         sta pw_index0,x
@@ -416,7 +414,7 @@ plot_password_menu
         gosub password_to_buffer
         gosub plot_menu_border
         menu_change = 0
-        if pw_index >= 32 then menu_selection = 39 else menu_selection = 0
+        if pw_index >= PW_CHARS then menu_selection = 39 else menu_selection = 0
         menu_max = 40
         menu_columns = 13
         plotchars 'Enter Password' 0 52 2 singlewide
@@ -471,10 +469,10 @@ encode_sel_to_pw
         if menu_selection = 10 then pw_backspace                        ; Erase
         if menu_selection = 39 then gosub decode_password : goto main   ; Confirm
         if menu_selection = 40 then menu_selection = 0 : menu_change = 1 : goto exit_pw_menu
-        ; don't allow entering the 32nd character since it corrupts pw_index
-        if pw_index >= 32 then goto password_menu_dirs_done
+        ; don't allow entering the 36th character since it corrupts pw_index
+        if pw_index >= PW_CHARS then goto password_menu_dirs_done
         pw_index0[pw_index] = menu_selection + temp1
-        pw_index = pw_index + 1
+        pw_index++
         goto password_menu_dirs_done
 
 exit_pw_menu
@@ -484,19 +482,21 @@ exit_pw_menu
 pw_backspace
         pw_error = 0
         menu_debounce = 1
-        if pw_index >= 32 then pw_index = 32
+        if pw_index >= PW_CHARS then pw_index = PW_CHARS
         pw_index--
         ; replace with dash character
         pw_index0[pw_index] = 82
-        if pw_index > 31 then pw_index = 0
+        if pw_index > PW_CHARS-1 then pw_index = 0
         if pw_index0[0] = 82 then pw_index = 0
         goto main
 
 plot_password
-        plotchars pw_index0 0 46 3 8 singlewide
-        plotchars pw_index8 0 86 3 8 singlewide
-        plotchars pw_index16 0 46 4 8 singlewide
-        plotchars pw_index24 0 86 4 8 singlewide
+        plotchars pw_index0 0 40 3 6 singlewide
+        plotchars pw_index6 0 68 3 6 singlewide
+        plotchars pw_index12 0 96 3 6 singlewide
+        plotchars pw_index18 0 40 4 6 singlewide
+        plotchars pw_index24 0 68 4 6 singlewide
+        plotchars pw_index30 0 96 4 6 singlewide
         return thisbank
 
 plot_magic_menu

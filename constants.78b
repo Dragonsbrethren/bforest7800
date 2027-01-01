@@ -611,6 +611,8 @@
         const PW_0 = 19
         const PW_A = 16
 
+        const PW_CHARS = 36
+
         ; item healing values
         const HP_CHANGE_FOOD = $10
         const HP_CHANGE_POTION = $20
