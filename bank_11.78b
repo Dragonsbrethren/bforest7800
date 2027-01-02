@@ -106,8 +106,6 @@ encode_password
         lda m_item_qty+8
         sta pw_item_qty+7
         lda m_item_qty+9
-        sta pw_item_qty+8
-        lda m_item_qty+10
         ; tack this item's bits onto the other variables
         and #%00000001
         asl
@@ -116,24 +114,52 @@ encode_password
         asl
         ora pw_item_qty
         sta pw_item_qty
-        lda m_item_qty+10
+        lda m_item_qty+9
         and #%00000010
         asl
         asl
         asl
         ora pw_item_qty+1
         sta pw_item_qty+1
-        lda m_item_qty+10
+        lda m_item_qty+9
         and #%00000100
         asl
         asl
         ora pw_item_qty+2
         sta pw_item_qty+2
-        lda pw_item_qty+10
+        lda pw_item_qty+9
         and #%00001000
         asl
         ora pw_item_qty+3
         sta pw_item_qty+3
+        lda m_item_qty+10
+        ; tack this item's bits onto the other variables
+        and #%00000001
+        asl
+        asl
+        asl
+        asl
+        ora pw_item_qty+4
+        sta pw_item_qty+4
+        lda m_item_qty+10
+        and #%00000010
+        asl
+        asl
+        asl
+        ora pw_item_qty+5
+        sta pw_item_qty+5
+        lda m_item_qty+10
+        and #%00000100
+        asl
+        asl
+        ora pw_item_qty+6
+        sta pw_item_qty+6
+        lda pw_item_qty+10
+        and #%00001000
+        asl
+        ora pw_item_qty+7
+        sta pw_item_qty+7
+        sta pw_item_qty+8
         jsr .calculate_pw_checksum
         sta pw_checksum
 
@@ -257,15 +283,16 @@ write_to_gamestate
         and #%00001111
         sta m_item_qty+4
         lda pw_item_qty+4
+        and #%00001111
         sta m_item_qty+5
         lda pw_item_qty+5
         sta m_item_qty+6
         lda pw_item_qty+6
+        and #%00001111
         sta m_item_qty+7
         lda pw_item_qty+7
+        and #%00001111
         sta m_item_qty+8
-        lda pw_item_qty+8
-        sta m_item_qty+9
         lda pw_item_qty
         and #%00010000
         lsr
@@ -281,11 +308,38 @@ write_to_gamestate
         ora temp1
         sta temp1
         lda pw_item_qty+2
+        and #%00010000
         lsr
         lsr
         ora temp1
         sta temp1
         lda pw_item_qty+3
+        and #%00010000
+        lsr
+        ora temp1
+        sta m_item_qty+9
+        lda pw_item_qty+4
+        and #%00010000
+        lsr
+        lsr
+        lsr
+        lsr
+        sta temp1
+        lda pw_item_qty+5
+        and #%00010000
+        lsr
+        lsr
+        lsr
+        ora temp1
+        sta temp1
+        lda pw_item_qty+6
+        and #%00010000
+        lsr
+        lsr
+        ora temp1
+        sta temp1
+        lda pw_item_qty+7
+        and #%00010000
         lsr
         ora temp1
         sta m_item_qty+10
