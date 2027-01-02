@@ -345,13 +345,13 @@ end
         'Bone Saber*'
 end
         alphadata pickup_sword3 font_spr
-        'Cross Sword*'
+        'Cross Hilt*'
 end
         alphadata pickup_sword4 font_spr
         'Thunderblitz*'
 end
         alphadata pickup_sword5 font_spr
-        'Wing Edge*'
+        'Vorpal Blade*'
 end
         alphadata pickup_sword6 font_spr
         'Firebrand*'
@@ -360,13 +360,13 @@ end
         'Icebrand*'
 end
         alphadata pickup_sword8 font_spr
-        'Sword 8     *'
+        'Rune Sword*'
 end
         alphadata pickup_sword9 font_spr
-        'Sword 9     *'
+        'Crissaegrim*'
 end
         alphadata pickup_sword10 font_spr
-        'Sword 10    *'
+        'Dragon` Claw*'
 end
         alphadata pickup_shield1 font_spr
         'Buckler*'
@@ -375,7 +375,7 @@ end
         'Kite Shield*'
 end
         alphadata pickup_shield3 font_spr
-        'Skull Shield'
+        'Skull Shield*'
 end
         alphadata pickup_shield4 font_spr
         'Turtle Shell*'

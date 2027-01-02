@@ -517,15 +517,15 @@ end
         data equip_menu_item_icons
         MENU_ICON_BLANK         ; Unarmed
         MENU_ICON_RAPIER        ; Rapier
-        MENU_ICON_SWORD         ; Bonesaber
-        MENU_ICON_SWORD         ; 
-        MENU_ICON_SWORD
-        MENU_ICON_SWORD
-        MENU_ICON_SWORD
-        MENU_ICON_SWORD
-        MENU_ICON_SWORD
-        MENU_ICON_SWORD
-        MENU_ICON_SWORD
+        MENU_ICON_RAPIER        ; Bonesaber
+        MENU_ICON_SWORD         ; Cross Hilt
+        MENU_ICON_SWORD         ; Nix's Bane
+        MENU_ICON_FLAME         ; Wing Edge
+        MENU_ICON_FLAME         ; Firebrand
+        MENU_ICON_SWORD         ; Icebrand
+        MENU_ICON_SWORD         ; Rune Sword
+        MENU_ICON_FLAME         ; Crissaegrim
+        MENU_ICON_CLAW          ; Dragon's Claw
         MENU_ICON_BLANK         ; No Shield
         MENU_ICON_BUCKLER       ; BUCKLER
         MENU_ICON_KITE          ; Kite Shield
@@ -562,13 +562,13 @@ end
 end
 
         data pal_swords1
-        $00, $44, $74, $96, $C3, $D3, $32, $84, $36, $36, $36
+        $00, $44, $74, $96, $A3, $D3, $23, $84, $53, $75, $A2
         $00, $42, $43, $0C, $D2, $34, $A9, $02, $B4, $A1, $43
         $00, $12, $F2, $C2, $03, $E1, $95, $53, $A2, $61, $7C
         $00, $2A, $60, $0D, $54, $33, $9B, $78, $A3, $62, $08
 end
         data pal_swords2
-        $00, $FE, $0F, $0D, $AD, $B9, $36, $8D, $34, $34, $34
+        $00, $FE, $0F, $0D, $9D, $AD, $36, $8D, $F9, $8C, $6A
         $00, $24, $1A, $0F, $E4, $27, $8E, $75, $3D, $E3, $0C
         $00, $24, $F4, $D4, $06, $E3, $9D, $35, $B6, $1A, $0F
         $00, $1D, $62, $0B, $36, $35, $95, $61, $B6, $B3, $0F
@@ -916,14 +916,14 @@ end
         'Unarmed      '
         'Rapier       '
         'Bone Saber   '
-        'Cross Sword  '
+        'Cross Hilt   '
         'Thunderblitz '
-        'Wing Edge    '
+        'Vorpal Blade '
         'Firebrand    '
         'Icebrand     '
-        'Sword Num 8  '
-        'Sword Num 9  '
-        'Sword Num 10 '
+        'Rune Sword   '
+        'Crissaegrim  '
+        'Dragon` Claw '
         '             '
         'Buckler      '
         'Kite Shield  '

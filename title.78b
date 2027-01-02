@@ -203,8 +203,8 @@ title_new_game_special
         toggled_familiar = 1
         m_item_bits_1   = %00011111
         m_item_bits_2   = %00011111
-        m_sword_bits_1  = %00011101
-        m_sword_bits_2  = %00000000
+        m_sword_bits_1  = %00011111
+        m_sword_bits_2  = %00011111
         m_shield_bits_1 = %00011011
         m_shield_bits_2 = %00000000
         m_armor_bits_1  = %00001011

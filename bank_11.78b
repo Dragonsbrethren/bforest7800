@@ -775,6 +775,31 @@ end
         $00, $45, $9F, $B6, $AC, $64, $14, $6C, $9B
 end
 
+plot_item_shop_menu
+        sCTRL{2} = 1 : CTRL = sCTRL
+        menu = SHOP_ITEM
+        if !menu_change then goto item_shop_updater
+        menu_change = 0
+        menu_selection = 0
+        m_inv_scroll = 0
+        menu_columns = 1
+        menu_max = 5
+        gosub plot_menu_border
+        plotchars 'Purchase Items' 0 60 1 singlewide
+        plotchars '------------------------------------' 0 8 2 singlewide
+        plotchars 'Item' 0 24 3 singlewide
+        plotchars 'Cost'  0 96 3 singlewide
+        plotchars 'Owned' 0 128 3 singlewide
+        plotchars 'Exit' 0 128 12 singlewide
+        gosub calc_inv_array
+
+        savescreen
+        menu_change = 0
+
+item_shop_updater
+        restorescreen
+        goto main
+
 copy_menu_map
         ; only reveal the map once, so that secret rooms persist when opening the menu as long as tileset doesn't change
         if menu_map_revealed{0} then copy_castle_map

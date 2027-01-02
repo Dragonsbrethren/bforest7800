@@ -94,7 +94,11 @@
         const FRAME_DEATH = 13
         const SWIM_OFFSET = 14
 
+        const SWORD_VORPAL = 5
+        const SWORD_CRISSAEGRIM = 8
+        const DRAGON_CLAW = 10
         const ATTACK_FRAMES = 8
+        const FAST_ATTACK_FRAMES = 2
         const CHANT_START_TIME = 12
         const CHANT_CAST_TIME  = 12
         const CHANT_START_TIME_LIGHT = 4
@@ -576,6 +580,7 @@
         const MENU_RELICS = 4
         const MENU_PASSWORD = 5
         const MENU_GAMEOVER = 6
+        const SHOP_ITEM = 7
         const MENU_MAIN_MAX_OPTIONS = 4 ; setup menu cut (for now)
         const CHAR_SPACE = 62 ; used in plotvaluesw 0-9 + A-Z + a-z
 
@@ -646,6 +651,8 @@
         const MENU_ICON_CRYSTAL = 13
         const MENU_ICON_SCALE   = 14
         const MENU_ICON_ORB     = 24
+        const MENU_ICON_FLAME   = 27
+        const MENU_ICON_CLAW    = 28
 
 
         ; equip menu palette offsets

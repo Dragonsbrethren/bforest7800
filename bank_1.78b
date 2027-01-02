@@ -225,7 +225,7 @@ end
 plot_player_no_lock
         if obscure_player && player_obscure then plot_player_unlock
         if player_state <> STATE_ATTACK then plot_player_dir_check
-        if !player_sword then plot_player_dir_check
+        if !player_sword || player_sword = DRAGON_CLAW then plot_player_dir_check
         sprite_pal = sword_pal
         Xposition = sword_Xpos
         Yposition = sword_Ypos

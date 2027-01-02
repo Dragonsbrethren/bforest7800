@@ -1090,7 +1090,7 @@ player_attack_bypass_save
         ; player exiting chant tracks if the player cast magic to exit chant with button held
         if player_exiting_chant then test_joy_done
         if retract_counter then retract_sword
-        if player_sword then temp1 = PLAYER_WIDTH : temp2 = PLAYER_HEIGHT else temp1 = 4 : temp2 = 4 
+        if !player_sword || player_sword = DRAGON_CLAW then temp1 = 4 : temp2 = 4 else temp1 = PLAYER_WIDTH : temp2 = PLAYER_HEIGHT
         gosub position_sword
         sword_frame = frame
         sword_Xpos = Xposition
@@ -1103,7 +1103,7 @@ sword_done
 
 player_attack_return
         player_state = STATE_ATTACK
-        player_timer = ATTACK_FRAMES
+        if !player_sword || player_sword >= SWORD_CRISSAEGRIM || player_sword = SWORD_VORPAL then player_timer = FAST_ATTACK_FRAMES else player_timer = ATTACK_FRAMES
         if demoplay then demoplay++ : return thisbank
         goto player_handler_done
 
@@ -1114,6 +1114,7 @@ retract_sword
         if player_facing = DIR_RIGHT then sword_Xpos = sword_Xpos - 2
 
 retract_step_done
+        if !player_sword || player_sword >= SWORD_CRISSAEGRIM then retract_counter++
         retract_counter++
         if retract_counter < 3 then test_joy_done
 
